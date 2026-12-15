@@ -1043,6 +1043,7 @@
     function renderTab() {
       applyDesktopPermissions();
       const container = document.getElementById('admin-tab-content');
+      try {
       if (isStaffPreview && !canAccessTab(activeTab)) {
         container.innerHTML = `
           <section class="rounded-3xl border border-red-500/30 bg-red-500/10 p-8 text-center space-y-2">
@@ -3148,7 +3149,9 @@
           loadAdminData();
         });
       }
-      enforceOwnerOnlyReadOnly(container);
+      } finally {
+        enforceOwnerOnlyReadOnly(container);
+      }
     }
 
     function enforceOwnerOnlyReadOnly(container) {
