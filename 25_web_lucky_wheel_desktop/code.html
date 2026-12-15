@@ -1,0 +1,452 @@
+<!DOCTYPE html><html lang="ar" dir="rtl" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta id="souq-viewport-meta" name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عجلة حظ سوق العصر — اكسب خصومات وهدايا فورية</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Cairo', sans-serif; }
+  </style>
+<style id="souq-gold-banner-style">
+  .souq-gold-banner-link {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  .souq-gold-sub,
+  .souq-gold-main,
+  .souq-gold-tag {
+    color: #B8860B;
+    filter: drop-shadow(0 1px 2px rgba(154, 111, 0, 0.22));
+  }
+  html.dark .souq-gold-sub,
+  html.dark .souq-gold-main,
+  html.dark .souq-gold-tag {
+    color: #F5D67A;
+    filter: drop-shadow(0 2px 10px rgba(212, 175, 55, 0.35));
+  }
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .souq-gold-sub,
+    .souq-gold-main,
+    .souq-gold-tag {
+      background-image: linear-gradient(135deg, #9A6F00 0%, #D4AF37 32%, #EAB308 55%, #B8860B 82%, #785500 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+    html.dark .souq-gold-sub,
+    html.dark .souq-gold-main,
+    html.dark .souq-gold-tag {
+      background-image: linear-gradient(135deg, #FFF3B0 0%, #F5D67A 28%, #D4AF37 55%, #F8E29B 80%, #B8860B 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+  }
+  html:not(.dark) img[src*="souq-logo.jpg"] {
+    filter: invert(1) hue-rotate(180deg) saturate(1.4) contrast(1.15);
+    mix-blend-mode: multiply;
+  }
+  html.dark img[src*="souq-logo.jpg"] {
+    filter: none;
+    mix-blend-mode: normal;
+  }
+</style>
+<style id="souq-web-header-blue-icons">
+  html:not(.dark) header { background-color: #FFFFFF !important; }
+  html:not(.dark) header .material-symbols-outlined { color: #1A4FD0 !important; }
+  html[data-theme="gold"] #souq-bg-tint {
+    background: radial-gradient(circle at 20% 15%, rgba(212, 175, 55, 0.36), transparent 58%), radial-gradient(circle at 80% 85%, rgba(245, 214, 122, 0.24), transparent 58%), rgba(20, 15, 5, 0.55) !important;
+  }
+  html[data-theme="blue"] #souq-bg-tint {
+    background: radial-gradient(circle at 20% 15%, rgba(41, 182, 246, 0.30), transparent 58%), radial-gradient(circle at 80% 85%, rgba(26, 79, 208, 0.35), transparent 58%), rgba(7, 20, 54, 0.58) !important;
+  }
+</style>
+</head>
+<body class="bg-slate-950 text-slate-50 min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <!-- Top Nav -->
+  <header class="sticky top-0 z-40 m-0 p-0 w-full border-b border-slate-800 bg-slate-900/95">
+      <div class="w-full m-0 px-3 sm:px-5 py-0 grid grid-cols-[auto_1fr_auto] items-center gap-2">
+        <!-- اليمين: القائمة، الفروع، الصيانة -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <a href="../16_web_storefront_desktop/code.html" id="sidebar-open-btn" title="القائمة" aria-label="القائمة الرئيسية" class="w-10 h-10 rounded-full border border-light-outline dark:border-[#2A2A35] bg-light-surface-container dark:bg-[#16161D] flex items-center justify-center text-light-on-surface dark:text-[#FFFFFF] hover:border-light-primary dark:hover:border-dark-primary transition-colors shrink-0">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">menu</span>
+          </a>
+
+          <a href="../21_web_branches_support_desktop/code.html" id="header-branches-btn" title="الفروع" aria-label="الفروع" class="h-10 px-3 rounded-full bg-[#29B6F6]/15 border border-[#29B6F6]/50 text-[#0284C7] dark:text-[#29B6F6] flex items-center gap-1.5 text-xs font-headline font-bold hover:opacity-90 transition-opacity shrink-0">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">location_on</span>
+            <span class="hidden sm:inline">الفروع</span>
+          </a>
+
+          <a href="../21_web_branches_support_desktop/code.html#maintenance-section" id="open-maint-modal-btn" title="صيانة فورية لجميع أعطال الموبايل والتابلت" aria-label="صيانة فورية لجميع أعطال الموبايل والتابلت" class="h-10 px-2.5 sm:px-3 rounded-full border border-[#D4AF37]/60 bg-light-surface-container dark:bg-[#16161D] flex items-center gap-1.5 text-right hover:border-[#D4AF37] transition-colors shrink-0">
+            <span class="material-symbols-outlined text-lg text-[#B8860B] dark:text-[#D4AF37] shrink-0" aria-hidden="true">build</span>
+            <span class="hidden md:flex flex-col leading-none">
+              <span class="text-xs font-headline font-bold text-light-on-surface dark:text-[#FFFFFF]">صيانة</span>
+              <span class="text-[9.5px] font-body text-light-on-surface-variant dark:text-[#A8A8B3]">صيانة فورية لجميع أعطال الموبايل والتابلت</span>
+            </span>
+          </a>
+        </div>
+
+        <!-- الشعار في النص: العصر كبيرة جداً ذهبي لامع بدون خلفية أو برواز -->
+        <a href="../16_web_storefront_desktop/code.html" aria-label="سوق العصر — انت دايما مميز" class="souq-gold-banner-link w-full py-1.5 flex flex-col items-center justify-center text-center no-underline min-w-0">
+          <span class="souq-gold-main font-headline font-black text-4xl sm:text-6xl md:text-7xl leading-[0.95] tracking-tight whitespace-nowrap">سوق العصر</span>
+          <span class="souq-gold-tag font-headline font-bold text-[10px] sm:text-xs mt-1 leading-tight">انت دايما مميز</span>
+        </a>
+
+        <!-- الشمال: البحث، السلة، الإشعارات، حسابي -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <a href="../16_web_storefront_desktop/code.html#catalog" id="header-search-btn" title="البحث" aria-label="البحث" class="w-10 h-10 rounded-full border border-light-outline dark:border-[#2A2A35] bg-light-surface-container dark:bg-[#16161D] flex items-center justify-center text-light-on-surface dark:text-[#FFFFFF] hover:border-light-primary dark:hover:border-dark-primary transition-colors shrink-0">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">search</span>
+          </a>
+
+          <a href="../18_web_checkout_orders_desktop/code.html" id="cart-drawer-btn" title="السلة" aria-label="سلة المشتريات" class="relative h-10 px-3.5 rounded-full bg-[#D4AF37] text-[#0B0B0F] flex items-center gap-1.5 text-sm font-headline font-extrabold shadow-sm hover:opacity-95 transition-opacity shrink-0">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">shopping_cart</span>
+            <span class="hidden md:inline">السلة</span>
+            <span id="cart-count" class="px-1.5 py-0.5 rounded-full text-xs bg-black/15 tabular-nums">0</span>
+          </a>
+
+          <a href="../16_web_storefront_desktop/code.html#notifications-section" id="header-notif-btn" title="الإشعارات" aria-label="الإشعارات" class="relative w-10 h-10 rounded-full border border-light-outline dark:border-[#2A2A35] bg-light-surface-container dark:bg-[#16161D] flex items-center justify-center text-light-on-surface dark:text-[#FFFFFF] hover:border-light-primary dark:hover:border-dark-primary transition-colors shrink-0">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">notifications</span>
+            <span id="header-notif-dot" class="hidden absolute top-1.5 left-1.5 w-2.5 h-2.5 rounded-full bg-[#FF3B30] ring-2 ring-white dark:ring-[#16161D]"></span>
+          </a>
+
+          <a href="../20_web_login_account_desktop/code.html" id="header-login-btn" title="حسابي" aria-label="حسابي" class="w-10 h-10 rounded-full border border-light-outline dark:border-[#2A2A35] bg-light-surface-container dark:bg-[#16161D] flex items-center justify-center text-light-on-surface dark:text-[#FFFFFF] overflow-hidden hover:opacity-90 transition-opacity shrink-0">
+            <img id="header-account-avatar" src alt="صورة العميل" class="hidden w-full h-full object-cover">
+            <span id="header-account-fallback" class="material-symbols-outlined text-2xl text-[#B8860B] dark:text-[#D4AF37]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">account_circle</span>
+          </a>
+        </div>
+      </div>
+      <div class="border-t border-light-outline dark:border-[#2A2A35] bg-light-surface-container/40 dark:bg-[#16161D]/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-end justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <button id="web-mode-btn" type="button" title="وضع الويب / وضع الموبايل" aria-label="وضع الويب / وضع الموبايل" class="h-9 px-3.5 rounded-full border border-[#D4AF37] bg-[#D4AF37]/15 dark:bg-[#D4AF37]/20 flex items-center gap-1.5 text-xs font-headline font-bold text-light-primary dark:text-[#D4AF37] hover:bg-[#D4AF37]/25 transition-colors shrink-0">
+              <span id="web-mode-icon" class="material-symbols-outlined text-base" aria-hidden="true">desktop_windows</span>
+              <span id="web-mode-label">وضع الويب</span>
+            </button>
+          </div>
+          <div class="relative flex-1 min-w-[260px] max-w-xl flex flex-col gap-1">
+            <label for="section-search-input" class="text-[11px] sm:text-xs font-headline font-bold text-light-primary dark:text-[#D4AF37] px-2">للبحث عن قسم معين داخل سوق العصر برجاء البحث هنا</label>
+            <div class="flex items-center gap-2 px-4 h-9 rounded-full bg-light-surface dark:bg-[#0B0B0F] border border-light-outline dark:border-[#2A2A35] focus-within:border-light-primary dark:focus-within:border-[#D4AF37]">
+              <span class="material-symbols-outlined text-lg text-light-on-surface-variant dark:text-[#A8A8B3]">search</span>
+              <input id="section-search-input" type="text" autocomplete="off" placeholder="ابحث عن قسم داخل سوق العصر (موبايلات، إكسسوارات، صيانة...)" class="w-full bg-transparent border-none focus:ring-0 p-0 text-sm text-light-on-surface dark:text-[#FFFFFF] placeholder:text-light-on-surface-variant dark:placeholder:text-[#A8A8B3]">
+              <button id="section-search-clear" type="button" title="مسح" class="hidden w-6 h-6 rounded-full flex items-center justify-center text-light-on-surface-variant dark:text-[#A8A8B3] shrink-0">
+                <span class="material-symbols-outlined text-base">close</span>
+              </button>
+            </div>
+            <div id="section-search-results" class="hidden absolute top-full left-0 right-0 mt-1.5 z-50 max-h-80 overflow-y-auto rounded-2xl border border-light-outline dark:border-[#2A2A35] bg-light-surface dark:bg-[#16161D] shadow-2xl p-1.5 space-y-1"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+  <!-- Main Lucky Wheel Section -->
+  <main class="flex-1 max-w-5xl mx-auto w-full px-4 py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+    <!-- Wheel Canvas -->
+    <div class="lg:col-span-7 flex flex-col items-center justify-center relative">
+      <div class="relative flex items-center justify-center">
+        <!-- Pointer Arrow -->
+        <div class="absolute -top-4 z-20 flex flex-col items-center">
+          <div class="w-0 h-0 border-l-[16px] border-r-[16px] border-t-[28px] border-l-transparent border-r-transparent border-t-amber-400 drop-shadow-lg"></div>
+        </div>
+        <div class="p-3 rounded-full bg-gradient-to-tr from-amber-500 via-sky-500 to-purple-600 shadow-2xl shadow-sky-500/20">
+          <canvas id="wheelCanvas" width="420" height="420" class="rounded-full bg-slate-900 block max-w-[85vw] max-h-[85vw]"></canvas>
+        </div>
+        <!-- Center Hub -->
+        <button id="centerSpinBtn" type="button" class="absolute z-10 w-20 h-20 rounded-full bg-slate-950 border-4 border-amber-400 text-amber-400 font-black text-sm shadow-xl hover:scale-105 active:scale-95 transition flex items-center justify-center">
+          لف الآن
+        </button>
+      </div>
+    </div>
+
+    <!-- Info & Prize Result -->
+    <div class="lg:col-span-5 space-y-6">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/15 text-amber-400 text-xs font-extrabold">
+        <span class="material-symbols-outlined text-base">casino</span>
+        <span>عجلة حظ سوق العصر</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-black leading-tight">جرّب حظك واكسب خصومات وهدايا فورية!</h1>
+      <p class="text-slate-400 text-sm leading-relaxed">
+        اضغط على زر <strong>لف العجلة</strong> لتحصل على كود خصم أو شحن مجاني يُضاف تلقائياً إلى سلة المشتريات عند إتمام الطلب.
+      </p>
+
+      <div id="resultBox" class="hidden p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 space-y-3">
+        <div class="text-xs font-bold text-emerald-400">مبروك! فزت بالجائزة التالية:</div>
+        <div id="wonPrizeText" class="text-2xl font-black text-white"></div>
+        <div class="flex items-center justify-between gap-3 bg-slate-900 px-4 py-2.5 rounded-xl border border-slate-700">
+          <span class="text-xs text-slate-400">كود الخصم:</span>
+          <span id="wonCouponCode" class="font-mono font-black text-amber-400 tracking-wider"></span>
+        </div>
+        <a href="../18_web_checkout_orders_desktop/code.html" class="block w-full text-center py-3 rounded-xl bg-emerald-500 text-slate-950 font-black text-sm hover:opacity-90 transition">
+          استخدم الخصم في إتمام الطلب
+        </a>
+      </div>
+
+      <button id="spinBtn" type="button" class="w-full h-14 rounded-2xl bg-gradient-to-l from-amber-500 to-orange-500 text-slate-950 font-black text-base shadow-lg shadow-amber-500/20 hover:opacity-95 active:scale-[0.99] transition flex items-center justify-center gap-2">
+        <span class="material-symbols-outlined">casino</span>
+        <span>لف العجلة الآن</span>
+      </button>
+
+      <div class="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-2">
+        <div class="text-xs font-bold text-slate-300">الجوائز المتاحة:</div>
+        <ul id="prizesList" class="grid grid-cols-2 gap-2 text-xs text-slate-400"></ul>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const SB_URL = "https://odpbixpyaupnsaoftvme.supabase.co";
+      const SB_KEY = "sb_publishable_r3iulM9iFjGinUTnV6OFCw_e-ECVISz";
+      const headers = { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY, "Content-Type": "application/json" };
+
+      const fallbackPrizes = [
+        { label: "خصم 50 جنيه", coupon_code: "SOUQ50", prize_value: 50, prize_type: "discount", color: "#0284c7" },
+        { label: "هاند فري", coupon_code: "HANDSFREE", prize_value: 0, prize_type: "product", color: "#7c3aed" },
+        { label: "وصلة", coupon_code: "CABLEFREE", prize_value: 0, prize_type: "product", color: "#d97706" },
+        { label: "اسكرينة", coupon_code: "SCREENFREE", prize_value: 0, prize_type: "product", color: "#059669" },
+        { label: "جراب", coupon_code: "CASEFREE", prize_value: 0, prize_type: "product", color: "#dc2626" }
+      ];
+
+      let prizes = [...fallbackPrizes];
+      let currentAngle = 0;
+      let isSpinning = false;
+      const canvas = document.getElementById("wheelCanvas");
+      const ctx = canvas.getContext("2d");
+
+      function drawWheel() {
+        const count = prizes.length;
+        const arc = (2 * Math.PI) / count;
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2;
+        const r = cx - 8;
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < count; i++) {
+          const angle = currentAngle + i * arc;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.arc(cx, cy, r, angle, angle + arc);
+          ctx.closePath();
+          ctx.fillStyle = prizes[i].color || (i % 2 === 0 ? "#0ea5e9" : "#f59e0b");
+          ctx.fill();
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = "#0f172a";
+          ctx.stroke();
+
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(angle + arc / 2);
+          ctx.textAlign = "right";
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "bold 16px Cairo, sans-serif";
+          ctx.fillText(prizes[i].label || "جائزة", r - 22, 6);
+          ctx.restore();
+        }
+      }
+
+      function renderPrizesList() {
+        const ul = document.getElementById("prizesList");
+        ul.innerHTML = prizes.map(p => `<li class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background:${p.color || '#38bdf8'}"></span><span>${p.label}</span></li>`).join("");
+      }
+
+      async function loadPrizes() {
+        try {
+          const res = await fetch(`${SB_URL}/rest/v1/wheel_prizes?is_active=eq.true&select=*`, { headers });
+          const data = await res.json();
+          if (Array.isArray(data) && data.length >= 2) {
+            const palette = ["#0284c7", "#7c3aed", "#d97706", "#059669", "#dc2626", "#2563eb"];
+            prizes = data.map((p, idx) => ({ ...p, label: p.prize_name || p.label || "جائزة", color: p.color || palette[idx % palette.length] }));
+          }
+        } catch (e) {}
+        drawWheel();
+        renderPrizesList();
+      }
+
+      async function spinWheel() {
+        if (isSpinning || prizes.length === 0) return;
+        isSpinning = true;
+        document.getElementById("spinBtn").disabled = true;
+
+        const winIndex = Math.floor(Math.random() * prizes.length);
+        const arc = (2 * Math.PI) / prizes.length;
+        // Pointer is at top (-Math.PI / 2)
+        const targetSegmentCenter = winIndex * arc + arc / 2;
+        const targetAngle = (Math.PI * 1.5) - targetSegmentCenter;
+        const extraSpins = 6 * 2 * Math.PI;
+        const finalAngle = currentAngle + extraSpins + ((targetAngle - (currentAngle % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI));
+
+        const startAngle = currentAngle;
+        const duration = 4200;
+        const startTime = performance.now();
+
+        function animate(now) {
+          const elapsed = now - startTime;
+          const t = Math.min(elapsed / duration, 1);
+          const easeOut = 1 - Math.pow(1 - t, 3);
+          currentAngle = startAngle + (finalAngle - startAngle) * easeOut;
+          drawWheel();
+          if (t < 1) {
+            requestAnimationFrame(animate);
+          } else {
+            finishSpin(prizes[winIndex]);
+          }
+        }
+        requestAnimationFrame(animate);
+      }
+
+      async function finishSpin(prize) {
+        isSpinning = false;
+        document.getElementById("spinBtn").disabled = false;
+        const code = prize.coupon_code || ("SOUQ" + Math.floor(100 + Math.random() * 900));
+
+        localStorage.setItem("souq_elasr_coupon_code", code);
+        localStorage.setItem("souq_elasr_coupon_discount", String(Number(prize.prize_value || 0)));
+
+        document.getElementById("wonPrizeText").textContent = prize.label;
+        document.getElementById("wonCouponCode").textContent = code;
+        document.getElementById("resultBox").classList.remove("hidden");
+
+        try {
+          const phone = localStorage.getItem("souq_customer_phone") || "guest";
+          await fetch(`${SB_URL}/rest/v1/wheel_spins`, {
+            method: "POST",
+            headers,
+            body: JSON.stringify({
+              customer_phone: phone,
+              prize_id: prize.id || null,
+              prize_label: prize.label,
+              coupon_code: code
+            })
+          });
+        } catch (e) {}
+      }
+
+      document.getElementById("spinBtn").addEventListener("click", spinWheel);
+      document.getElementById("centerSpinBtn").addEventListener("click", spinWheel);
+      loadPrizes();
+    })();
+  </script>
+
+<style id="souq-web-mode-style">
+  html.souq-web-mode, html.souq-web-mode body { width: 1280px !important; max-width: 1280px !important; margin: 0 auto !important; overflow-x: hidden !important; }
+  html.souq-web-mode header { min-height: 0 !important; }
+  html.souq-web-mode header > div, html.souq-web-mode main { max-width: 1200px !important; width: 100% !important; margin-left: auto !important; margin-right: auto !important; padding-left: 20px !important; padding-right: 20px !important; }
+  html.souq-web-mode #web-mode-btn { min-width: 96px !important; justify-content: center !important; }
+  html.souq-web-mode .souq-gold-banner-link { margin-left: auto !important; margin-right: auto !important; justify-self: center !important; align-self: center !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; text-align: center !important; }
+  html.souq-mobile-mode, html.souq-mobile-mode body { width: 100% !important; max-width: 100% !important; overflow-x: hidden !important; }
+  html.souq-mobile-mode header { min-height: 70px !important; }
+  html.souq-mobile-mode header > div, html.souq-mobile-mode main { max-width: 100% !important; width: 100% !important; padding-left: 12px !important; padding-right: 12px !important; }
+  html.souq-mobile-mode .souq-gold-banner-link { width: 140px !important; height: 50px !important; }
+</style>
+<script id="souq-web-mode-script">
+(function () {
+  var KEY = 'souq_elasr_web_mode';
+  var btn = document.getElementById('web-mode-btn');
+  var icon = document.getElementById('web-mode-icon');
+  var label = document.getElementById('web-mode-label');
+  var vp = document.getElementById('souq-viewport-meta');
+  var isMobileUa = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || '') || (window.innerWidth < 1024);
+  if (isMobileUa && document.body) document.body.classList.add('souq-mobile-device');
+  function updateScale(isWeb) {
+    if (!isWeb) { document.documentElement.style.zoom = ''; return; }
+    var vw = window.innerWidth || document.documentElement.clientWidth || 390;
+    document.documentElement.style.zoom = vw < 1280 ? (vw / 1280).toFixed(4) : '';
+  }
+  function applyMode(isWeb, fromToggle) {
+    document.documentElement.classList.toggle('souq-web-mode', isWeb);
+    if (fromToggle) document.documentElement.classList.toggle('souq-mobile-mode', !isWeb);
+    else if (isWeb) document.documentElement.classList.remove('souq-mobile-mode');
+    if (vp) vp.setAttribute('content', isWeb ? 'width=1280' : 'width=device-width, initial-scale=1.0');
+    if (isWeb && document.body) document.body.classList.add('souq-mobile-device');
+    if (icon) icon.textContent = isWeb ? 'smartphone' : 'desktop_windows';
+    if (label) label.textContent = isWeb ? 'وضع الموبايل' : 'وضع الويب';
+    if (btn) { btn.title = isWeb ? 'وضع الموبايل' : 'وضع الويب'; btn.setAttribute('aria-pressed', isWeb ? 'true' : 'false'); }
+    updateScale(isWeb);
+  }
+  var saved = false;
+  try { saved = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  applyMode(saved, false);
+  window.addEventListener('resize', function () { if (document.documentElement.classList.contains('souq-web-mode')) updateScale(true); });
+  if (btn) btn.addEventListener('click', function () {
+    var next = !document.documentElement.classList.contains('souq-web-mode');
+    try { localStorage.setItem(KEY, next ? '1' : '0'); } catch (e) {}
+    applyMode(next, true);
+  });
+})();
+</script>
+
+
+  <script id="souq-web-section-search-script">
+  (function () {
+    var SECTIONS = [
+      { id: "home", title: "الرئيسية وعروض الجمعة", desc: "أقوى عروض وخصومات سوق العصر", icon: "local_offer", keywords: "رئيسية عروض الجمعة خصومات تخفيضات", href: "../16_web_storefront_desktop/code.html#catalog" },
+      { id: "phones", title: "قسم الموبايلات", desc: "أحدث الهواتف الذكية الجديدة والمستعملة", icon: "smartphone", keywords: "موبايل موبايلات هواتف تليفون ايفون سامسونج", href: "../16_web_storefront_desktop/code.html?cat=phones#catalog" },
+      { id: "tablets", title: "قسم التابلت والآيباد", desc: "تابلت وآيباد للدراسة والعمل والترفيه", icon: "tablet_mac", keywords: "تابلت تاب ايباد ipad", href: "../16_web_storefront_desktop/code.html?cat=tablets#catalog" },
+      { id: "laptops", title: "قسم اللابتوبات", desc: "لابتوبات للأعمال والألعاب والدراسة", icon: "laptop_mac", keywords: "لابتوب لابتوبات كمبيوتر", href: "../16_web_storefront_desktop/code.html?cat=laptops#catalog" },
+      { id: "accessories", title: "قسم الإكسسوارات", desc: "جرابات، شواحن، سماعات، كابلات، ساعات ذكية", icon: "headphones", keywords: "اكسسوار إكسسوارات جراب شاحن سماعة كابل باور بانك ساعة", href: "../16_web_storefront_desktop/code.html?cat=accessories#catalog" },
+      { id: "maintenance", title: "قسم الصيانة الفورية", desc: "صيانة فورية لجميع أعطال الموبايل والتابلت", icon: "build", keywords: "صيانة تصليح اعطال شاشة بطارية سوفت وير", href: "../16_web_storefront_desktop/code.html#maintenance-section" },
+      { id: "wheel", title: "عجلة الحظ والكوبونات", desc: "لف العجلة واحصل على كود خصم أو شحن مجاني", icon: "casino", keywords: "عجلة الحظ حظ كوبون كوبونات كود خصم", href: "../25_web_lucky_wheel_desktop/code.html" },
+      { id: "orders", title: "سلة المشتريات والطلبات", desc: "متابعة طلباتك وإتمام الدفع", icon: "shopping_bag", keywords: "سلة طلبات طلباتي الدفع الشراء", href: "../18_web_checkout_orders_desktop/code.html" },
+      { id: "event", title: "ايفنت وفعاليات سوق العصر", desc: "فيديوهات المتجر وأحدث الفعاليات", icon: "celebration", keywords: "ايفنت حدث فعاليات فيديو", href: "../22_web_event_comparison_desktop/code.html" },
+      { id: "compare", title: "مقارنة المنتجات", desc: "قارن المواصفات والأسعار بين الأجهزة", icon: "compare_arrows", keywords: "مقارنة قارن مواصفات", href: "../24_web_product_comparison_desktop/code.html" },
+      { id: "branches", title: "الفروع والدعم واللايف شات", desc: "عناوين فروع سوق العصر وخدمة العملاء المباشرة", icon: "storefront", keywords: "فروع عنوان دعم تواصل شات لايف شات", href: "../21_web_branches_support_desktop/code.html" },
+      { id: "account", title: "حسابي وتسجيل الدخول", desc: "إدارة حسابك وبياناتك في سوق العصر", icon: "person", keywords: "حسابي دخول تسجيل عميل", href: "../20_web_login_account_desktop/code.html" },
+      { id: "about", title: "عن المتجر وسياسة الاسترجاع", desc: "معلومات الضمان وسياسة الاستبدال والاسترجاع", icon: "info", keywords: "عن المتجر استرجاع استبدال ضمان سياسة", href: "../23_web_about_store_return_policy_desktop/code.html" }
+    ];
+    var inp = document.getElementById("section-search-input");
+    var box = document.getElementById("section-search-results");
+    var clr = document.getElementById("section-search-clear");
+    if (!inp || !box) return;
+
+    function render(q) {
+      var term = String(q || "").trim().toLowerCase();
+      if (clr) clr.classList.toggle("hidden", !term);
+      var list = term ? SECTIONS.filter(function (s) { return (s.title + " " + s.desc + " " + s.keywords).toLowerCase().indexOf(term) !== -1; }) : SECTIONS;
+      if (!list.length) {
+        box.innerHTML = "<div class=\"p-3 text-center text-xs font-headline font-bold text-light-on-surface-variant dark:text-[#A8A8B3]\">لا يوجد قسم مطابق لبحثك داخل سوق العصر</div>";
+      } else {
+        box.innerHTML = list.map(function (s) {
+          return "<a href=\"" + s.href + "\" class=\"w-full text-right px-3 py-2.5 rounded-xl hover:bg-light-surface-container dark:hover:bg-[#0B0B0F] flex items-center justify-between gap-3 no-underline\">" +
+            "<div class=\"flex items-center gap-2.5 min-w-0\">" +
+              "<span class=\"material-symbols-outlined text-lg text-light-primary dark:text-[#D4AF37] shrink-0\">" + s.icon + "</span>" +
+              "<div class=\"min-w-0\">" +
+                "<div class=\"font-headline font-bold text-xs sm:text-sm text-light-on-surface dark:text-[#FFFFFF] truncate\">" + s.title + "</div>" +
+                "<div class=\"text-[11px] text-light-on-surface-variant dark:text-[#A8A8B3] truncate\">" + s.desc + "</div>" +
+              "</div>" +
+            "</div>" +
+            "<span class=\"material-symbols-outlined text-base text-light-on-surface-variant dark:text-[#A8A8B3] shrink-0\">arrow_back</span>" +
+          "</a>";
+        }).join("");
+      }
+      box.classList.remove("hidden");
+    }
+
+    inp.addEventListener("focus", function () { render(inp.value); });
+    inp.addEventListener("input", function () { render(inp.value); });
+    inp.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        var term = inp.value.trim().toLowerCase();
+        var first = term ? SECTIONS.filter(function (s) { return (s.title + " " + s.desc + " " + s.keywords).toLowerCase().indexOf(term) !== -1; })[0] : SECTIONS[0];
+        if (first && first.href) window.location.href = first.href;
+      } else if (e.key === "Escape") {
+        box.classList.add("hidden");
+      }
+    });
+    if (clr) clr.addEventListener("click", function () { inp.value = ""; render(""); inp.focus(); });
+    document.addEventListener("click", function (e) {
+      if (!box.classList.contains("hidden") && !e.target.closest("#section-search-input") && !e.target.closest("#section-search-results") && !e.target.closest("#section-search-clear")) {
+        box.classList.add("hidden");
+      }
+    });
+  })();
+  </script>
+
+
+
+</body></html>

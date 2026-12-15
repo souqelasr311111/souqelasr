@@ -1,0 +1,1283 @@
+<!DOCTYPE html><html lang="ar" dir="rtl" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta id="souq-viewport-meta" name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إتمام الطلب والكوبونات | سوق العصر</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'light-primary': '#075BFF',
+            'light-on-primary': '#FFFFFF',
+            'light-surface': '#FFFFFF',
+            'light-surface-container': '#F5F7FF',
+            'light-on-surface': '#061B55',
+            'light-on-surface-variant': '#64748B',
+            'light-outline': '#DCE6FF',
+            'dark-primary': '#D4AF37',
+            'dark-on-primary': '#0B0B0F',
+            'dark-secondary': '#29B6F6',
+            'dark-offer': '#00C853',
+            'dark-discount': '#FF3B30',
+            'dark-surface': '#0B0B0F',
+            'dark-surface-container': '#16161D',
+            'dark-on-surface': '#FFFFFF',
+            'dark-on-surface-variant': '#A8A8B3',
+            'dark-outline': '#2A2A35',
+            'logo-bg': '#0B0C10'
+          },
+          fontFamily: {
+            headline: ['"Cairo"', 'sans-serif'],
+            body: ['"Tajawal"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&amp;family=Tajawal:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    body { font-family: 'Tajawal', sans-serif; }
+    h1, h2, h3, h4, .font-headline { font-family: 'Cairo', sans-serif; }
+  </style>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('souq_elasr_theme');
+        if (saved === 'white' || saved === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else if (saved === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+<style id="souq-marble-theme">
+  html, body { min-height: 100%; overflow-x: hidden; }
+  html.dark { background-color: #0B0B0F !important; }
+  html:not(.dark) { background-color: #F5F7FF !important; }
+  body { background: transparent !important; }
+  html:not(.dark) body { color: #061B55 !important; }
+  html.dark body { color: #FFFFFF !important; }
+  body > div.min-h-screen,
+  body > main.min-h-screen,
+  body > div.w-full.min-h-screen,
+  main.flex-1 {
+    background-color: transparent !important;
+    position: relative;
+    z-index: 2;
+  }
+  #souq-bg-dark-img, #souq-bg-light-img, #souq-bg-tint {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    pointer-events: none !important;
+    user-select: none !important;
+    border: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #souq-bg-dark-img, #souq-bg-light-img {
+    object-fit: cover !important;
+    object-position: center center !important;
+    z-index: 0 !important;
+  }
+  #souq-bg-tint {
+    z-index: 1 !important;
+  }
+  html.dark #souq-bg-dark-img {
+    display: block !important;
+    filter: brightness(0.76) contrast(1.12) sepia(0.14) saturate(1.15);
+  }
+  html.dark #souq-bg-light-img { display: none !important; }
+  html.dark #souq-bg-tint {
+    background:
+      radial-gradient(circle at 18% 12%, rgba(212, 175, 55, 0.14), transparent 52%),
+      radial-gradient(circle at 82% 88%, rgba(41, 182, 246, 0.08), transparent 52%),
+      rgba(11, 11, 15, 0.50) !important;
+  }
+  html:not(.dark) #souq-bg-dark-img { display: none !important; }
+  html:not(.dark) #souq-bg-light-img {
+    display: block !important;
+    filter: brightness(1.04) contrast(1.02) hue-rotate(195deg) saturate(1.25);
+  }
+  html:not(.dark) #souq-bg-tint {
+    background:
+      radial-gradient(circle at 18% 12%, rgba(7, 91, 255, 0.10), transparent 52%),
+      radial-gradient(circle at 82% 88%, rgba(6, 27, 85, 0.05), transparent 52%),
+      rgba(245, 247, 255, 0.36) !important;
+  }
+  html:not(.dark) .bg-light-surface-container,
+  html:not(.dark) .bg-light-surface-container-low,
+  html:not(.dark) .bg-light-surface-container-high,
+  html:not(.dark) .bg-light-surface-container-lowest,
+  html:not(.dark) .bg-light-surface-dim {
+    background-color: rgba(245, 247, 255, 0.92) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  html.dark .dark\:bg-dark-surface-container,
+  html.dark .dark\:bg-dark-surface-container-low,
+  html.dark .dark\:bg-dark-surface-container-high,
+  html.dark .dark\:bg-dark-surface-dim {
+    background-color: rgba(22, 22, 29, 0.90) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  html:not(.dark) header,
+  html:not(.dark) nav.fixed {
+    background-color: rgba(255, 255, 255, 0.86) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  html.dark header,
+  html.dark nav.fixed {
+    background-color: rgba(11, 11, 15, 0.86) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  html:not(.dark) .text-light-on-surface { color: #061B55 !important; }
+  html.dark .dark\:text-dark-on-surface { color: #FFFFFF !important; }
+</style>
+<script id="souq-theme-sync">
+  (function () {
+    var SB_URL = 'https://odpbixpyaupnsaoftvme.supabase.co';
+    var SB_KEY = 'sb_publishable_r3iulM9iFjGinUTnV6OFCw_e-ECVISz';
+    var lastSaved = null;
+    function applyNamedTheme(t) {
+      var val = (t || '').toLowerCase();
+      if (val === 'gold' || val === 'blue') {
+        document.documentElement.setAttribute('data-theme', val);
+        document.documentElement.classList.add('dark');
+        lastSaved = val;
+      } else if (val === 'white' || val === 'light') {
+        document.documentElement.setAttribute('data-theme', 'white');
+        document.documentElement.classList.remove('dark');
+        lastSaved = 'white';
+      } else if (val === 'dark' || val === 'black') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.documentElement.classList.add('dark');
+        lastSaved = 'dark';
+      }
+    }
+    try {
+      var initSaved = (localStorage.getItem('souq_elasr_theme') || '').toLowerCase();
+      if (initSaved === 'gold' || initSaved === 'blue' || initSaved === 'white' || initSaved === 'light' || initSaved === 'dark' || initSaved === 'black') {
+        applyNamedTheme(initSaved);
+      } else {
+        applyNamedTheme('dark');
+        fetch(SB_URL + '/rest/v1/store_settings?key=eq.theme&select=value,theme_mode', {
+          headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY }
+        }).then(function (r) { return r.json(); }).then(function (rows) {
+          if (Array.isArray(rows) && rows[0]) {
+            var v = (rows[0].theme_mode || rows[0].value || '').toLowerCase();
+            if (v === 'gold' || v === 'blue' || v === 'light' || v === 'white' || v === 'dark' || v === 'black') {
+              applyNamedTheme(v);
+              try { localStorage.setItem('souq_elasr_theme', (v === 'light') ? 'white' : v); } catch (e) {}
+            }
+          }
+        }).catch(function () {});
+      }
+    } catch (e) {}
+    function persistTheme(isDark) {
+      var currentStored = '';
+      try { currentStored = (localStorage.getItem('souq_elasr_theme') || '').toLowerCase(); } catch (e) {}
+      if ((currentStored === 'gold' || currentStored === 'blue') && isDark) {
+        document.documentElement.setAttribute('data-theme', currentStored);
+        return;
+      }
+      var next = isDark ? 'dark' : 'white';
+      if (lastSaved === next) return;
+      lastSaved = next;
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('souq_elasr_theme', next); } catch (e) {}
+      try {
+        fetch(SB_URL + '/rest/v1/store_settings?key=eq.theme', {
+          method: 'PATCH',
+          headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+          body: JSON.stringify({ value: isDark ? 'black' : 'white', theme_mode: isDark ? 'dark' : 'light', updated_at: new Date().toISOString() })
+        }).catch(function () {});
+      } catch (e) {}
+    }
+    if (typeof MutationObserver !== 'undefined') {
+      var obs = new MutationObserver(function () { persistTheme(document.documentElement.classList.contains('dark')); });
+      obs.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    }
+  })();
+</script>
+<style id="souq-gold-banner-style">
+  .souq-gold-banner-link {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  .souq-gold-sub,
+  .souq-gold-main,
+  .souq-gold-tag {
+    color: #B8860B;
+    filter: drop-shadow(0 1px 2px rgba(154, 111, 0, 0.22));
+  }
+  html.dark .souq-gold-sub,
+  html.dark .souq-gold-main,
+  html.dark .souq-gold-tag {
+    color: #F5D67A;
+    filter: drop-shadow(0 2px 10px rgba(212, 175, 55, 0.35));
+  }
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .souq-gold-sub,
+    .souq-gold-main,
+    .souq-gold-tag {
+      background-image: linear-gradient(135deg, #9A6F00 0%, #D4AF37 32%, #EAB308 55%, #B8860B 82%, #785500 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+    html.dark .souq-gold-sub,
+    html.dark .souq-gold-main,
+    html.dark .souq-gold-tag {
+      background-image: linear-gradient(135deg, #FFF3B0 0%, #F5D67A 28%, #D4AF37 55%, #F8E29B 80%, #B8860B 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+  }
+  html:not(.dark) img[src*="souq-logo.jpg"] {
+    filter: invert(1) hue-rotate(180deg) saturate(1.4) contrast(1.15);
+    mix-blend-mode: multiply;
+  }
+  html.dark img[src*="souq-logo.jpg"] {
+    filter: none;
+    mix-blend-mode: normal;
+  }
+</style>
+<style id="souq-web-header-blue-icons">
+  html:not(.dark) header { background-color: #FFFFFF !important; }
+  html:not(.dark) header .material-symbols-outlined { color: #1A4FD0 !important; }
+  html[data-theme="gold"] #souq-bg-tint {
+    background: radial-gradient(circle at 20% 15%, rgba(212, 175, 55, 0.36), transparent 58%), radial-gradient(circle at 80% 85%, rgba(245, 214, 122, 0.24), transparent 58%), rgba(20, 15, 5, 0.55) !important;
+  }
+  html[data-theme="blue"] #souq-bg-tint {
+    background: radial-gradient(circle at 20% 15%, rgba(41, 182, 246, 0.30), transparent 58%), radial-gradient(circle at 80% 85%, rgba(26, 79, 208, 0.35), transparent 58%), rgba(7, 20, 54, 0.58) !important;
+  }
+</style>
+</head>
+<body class="bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface transition-colors duration-200">
+  <img id="souq-bg-dark-img" src="https://odpbixpyaupnsaoftvme.supabase.co/storage/v1/object/public/product-images/assets/souq-bg-dark.png" alt aria-hidden="true">
+  <div id="souq-bg-tint" aria-hidden="true"></div>
+  <img id="souq-bg-light-img" src="https://lh3.googleusercontent.com/aida/ALJJyrB4I8TJeIE0wPfidtsXtI7imE8ebrN3c1BvAb99QYBXUeC-GKHmI5owG1lnAKOrvXQxXDEsTSRmI8C9mmpgvGh17txTuwJoTSw4bsU8UdWrqcb-ysxqFTHcYQz0kXMMZJiyLxkmAseQB1wlD3aWkaP03sg9KnAZR6dYug6Yc0VzJBiAr_2fytLCsLf-qY8pL-ttTpCo2F-ctAJqkWFianFENaPWRaXdBVBC7Iz-7asJNw4FhFu81JZKbw" alt aria-hidden="true">
+  <div class="min-h-[1024px] flex flex-col pb-24" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <header class="sticky top-0 z-40 m-0 p-0 w-full border-b border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface">
+      <div class="w-full m-0 px-3 sm:px-5 py-0 grid grid-cols-[auto_1fr_auto] items-center gap-2">
+        <!-- اليمين: القائمة، الفروع، الصيانة -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <a href="../16_web_storefront_desktop/code.html" id="sidebar-open-btn" title="القائمة" aria-label="القائمة الرئيسية" class="w-10 h-10 rounded-full border border-light-outline dark:border-[#2A2A35] bg-light-surface-container dark:bg-[#16161D] flex items-center justify-center text-light-on-surface dark:text-[#FFFFFF] hover:border-light-primary dark:hover:border-dark-primary transition-colors shrink-0">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">menu</span>
+          </a>
+
+          <a href="../21_web_branches_support_desktop/code.html" id="header-branches-btn" title="الفروع" aria-label="الفروع" class="h-10 px-3 rounded-full bg-[#29B6F6]/15 border border-[#29B6F6]/50 text-[#0284C7] dark:text-[#29B6F6] flex items-center gap-1.5 text-xs font-headline font-bold hover:opacity-90 transition-opacity shrink-0">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">location_on</span>
+            <span class="hidden sm:inline">الفروع</span>
+          </a>
+
+          <a href="../21_web_branches_support_desktop/code.html#maintenance-section" id="open-maint-modal-btn" title="صيانة فورية لجميع أعطال الموبايل والتابلت" aria-label="صيانة فورية لجميع أعطال الموبايل والتابلت" class="h-10 px-2.5 sm:px-3 rounded-full border border-[#D4AF37]/60 bg-light-surface-container dark:bg-[#16161D] flex items-center gap-1.5 text-right hover:border-[#D4AF37] transition-colors shrink-0">
+            <span class="material-symbols-outlined text-lg text-[#B8860B] dark:text-[#D4AF37] shrink-0" aria-hidden="true">build</span>
+            <span class="hidden md:flex flex-col leading-none">
+              <span class="text-xs font-headline font-bold text-light-on-surface dark:text-[#FFFFFF]">صيانة</span>
+              <span class="text-[9.5px] font-body text-light-on-surface-variant dark:text-[#A8A8B3]">صيانة فورية لجميع أعطال الموبايل والتابلت</span>
+            </span>
+          </a>
+        </div>
+
+        <!-- الشعار في النص: العصر كبيرة جداً ذهبي لامع بدون خلفية أو برواز -->
+        <a href="../16_web_storefront_desktop/code.html" aria-label="سوق العصر — انت دايما مميز" class="souq-gold-banner-link w-full py-1.5 flex flex-col items-center justify-center text-center no-underline min-w-0">
+          <span class="souq-gold-main font-headline font-black text-4xl sm:text-6xl md:text-7xl leading-[0.95] tracking-tight whitespace-nowrap">سوق العصر</span>
+          <span class="souq-gold-tag font-headline font-bold text-[10px] sm:text-xs mt-1 leading-tight">انت دايما مميز</span>
+        </a>
+
+        <!-- الشمال: البحث، السلة، الإشعارات، حسابي -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <a href="../16_web_storefront_desktop/code.html#catalog" id="header-search-btn" title="البحث" aria-label="البحث" class="w-10 h-10 rounded-full border border-light-outline dark:border-[#2A2A35] bg-light-surface-container dark:bg-[#16161D] flex items-center justify-center text-light-on-surface dark:text-[#FFFFFF] hover:border-light-primary dark:hover:border-dark-primary transition-colors shrink-0">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">search</span>
+          </a>
+
+          <a href="../18_web_checkout_orders_desktop/code.html" id="cart-drawer-btn" title="السلة" aria-label="سلة المشتريات" class="relative h-10 px-3.5 rounded-full bg-[#D4AF37] text-[#0B0B0F] flex items-center gap-1.5 text-sm font-headline font-extrabold shadow-sm hover:opacity-95 transition-opacity shrink-0">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">shopping_cart</span>
+            <span class="hidden md:inline">السلة</span>
+            <span id="cart-count" class="px-1.5 py-0.5 rounded-full text-xs bg-black/15 tabular-nums">0</span>
+          </a>
+
+          <a href="../16_web_storefront_desktop/code.html#notifications-section" id="header-notif-btn" title="الإشعارات" aria-label="الإشعارات" class="relative w-10 h-10 rounded-full border border-light-outline dark:border-[#2A2A35] bg-light-surface-container dark:bg-[#16161D] flex items-center justify-center text-light-on-surface dark:text-[#FFFFFF] hover:border-light-primary dark:hover:border-dark-primary transition-colors shrink-0">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">notifications</span>
+            <span id="header-notif-dot" class="hidden absolute top-1.5 left-1.5 w-2.5 h-2.5 rounded-full bg-[#FF3B30] ring-2 ring-white dark:ring-[#16161D]"></span>
+          </a>
+
+          <a href="../20_web_login_account_desktop/code.html" id="header-login-btn" title="حسابي" aria-label="حسابي" class="w-10 h-10 rounded-full border border-light-outline dark:border-[#2A2A35] bg-light-surface-container dark:bg-[#16161D] flex items-center justify-center text-light-on-surface dark:text-[#FFFFFF] overflow-hidden hover:opacity-90 transition-opacity shrink-0">
+            <img id="header-account-avatar" src alt="صورة العميل" class="hidden w-full h-full object-cover">
+            <span id="header-account-fallback" class="material-symbols-outlined text-2xl text-[#B8860B] dark:text-[#D4AF37]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">account_circle</span>
+          </a>
+        </div>
+      </div>
+      <div class="border-t border-light-outline dark:border-[#2A2A35] bg-light-surface-container/40 dark:bg-[#16161D]/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-end justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <button id="web-mode-btn" type="button" title="وضع الويب / وضع الموبايل" aria-label="وضع الويب / وضع الموبايل" class="h-9 px-3.5 rounded-full border border-[#D4AF37] bg-[#D4AF37]/15 dark:bg-[#D4AF37]/20 flex items-center gap-1.5 text-xs font-headline font-bold text-light-primary dark:text-[#D4AF37] hover:bg-[#D4AF37]/25 transition-colors shrink-0">
+              <span id="web-mode-icon" class="material-symbols-outlined text-base" aria-hidden="true">desktop_windows</span>
+              <span id="web-mode-label">وضع الويب</span>
+            </button>
+          </div>
+          <div class="relative flex-1 min-w-[260px] max-w-xl flex flex-col gap-1">
+            <label for="section-search-input" class="text-[11px] sm:text-xs font-headline font-bold text-light-primary dark:text-[#D4AF37] px-2">للبحث عن قسم معين داخل سوق العصر برجاء البحث هنا</label>
+            <div class="flex items-center gap-2 px-4 h-9 rounded-full bg-light-surface dark:bg-[#0B0B0F] border border-light-outline dark:border-[#2A2A35] focus-within:border-light-primary dark:focus-within:border-[#D4AF37]">
+              <span class="material-symbols-outlined text-lg text-light-on-surface-variant dark:text-[#A8A8B3]">search</span>
+              <input id="section-search-input" type="text" autocomplete="off" placeholder="ابحث عن قسم داخل سوق العصر (موبايلات، إكسسوارات، صيانة...)" class="w-full bg-transparent border-none focus:ring-0 p-0 text-sm text-light-on-surface dark:text-[#FFFFFF] placeholder:text-light-on-surface-variant dark:placeholder:text-[#A8A8B3]">
+              <button id="section-search-clear" type="button" title="مسح" class="hidden w-6 h-6 rounded-full flex items-center justify-center text-light-on-surface-variant dark:text-[#A8A8B3] shrink-0">
+                <span class="material-symbols-outlined text-base">close</span>
+              </button>
+            </div>
+            <div id="section-search-results" class="hidden absolute top-full left-0 right-0 mt-1.5 z-50 max-h-80 overflow-y-auto rounded-2xl border border-light-outline dark:border-[#2A2A35] bg-light-surface dark:bg-[#16161D] shadow-2xl p-1.5 space-y-1"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Checkout Form (إتمام الطلب) -->
+      <section class="lg:col-span-7 space-y-6">
+        <h1 class="text-2xl font-headline font-black">إتمام الطلب</h1>
+
+        <!-- منتجات السلة -->
+        <div class="rounded-3xl border border-light-outline dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container p-6 space-y-3">
+          <h2 class="text-base font-headline font-extrabold">منتجات السلة</h2>
+          <div id="checkout-cart-items" class="text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant space-y-2">
+            السلة فارغة حالياً.
+          </div>
+        </div>
+
+        <!-- بيانات العميل وطريقة الدفع -->
+        <div class="rounded-3xl border border-light-outline dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container p-6 sm:p-8 space-y-5">
+          <label class="block space-y-2">
+            <span class="block text-xs font-headline font-bold text-light-on-surface-variant dark:text-dark-on-surface-variant">الاسم</span>
+            <input id="cust-name" type="text" placeholder="اكتب اسمك بالكامل" class="w-full h-12 px-4 rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-sm focus:border-light-primary dark:focus:border-dark-primary focus:ring-0">
+          </label>
+
+          <label class="block space-y-2">
+            <span class="block text-xs font-headline font-bold text-light-on-surface-variant dark:text-dark-on-surface-variant">رقم الهاتف</span>
+            <input id="cust-phone" type="tel" placeholder="01080859136" class="w-full h-12 px-4 rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-sm tabular-nums focus:border-light-primary dark:focus:border-dark-primary focus:ring-0">
+          </label>
+
+          <label class="block space-y-2">
+            <span class="block text-xs font-headline font-bold text-light-on-surface-variant dark:text-dark-on-surface-variant">العنوان</span>
+            <input id="cust-address" type="text" placeholder="العنوان بالتفصيل" class="w-full h-12 px-4 rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-sm focus:border-light-primary dark:focus:border-dark-primary focus:ring-0">
+          </label>
+
+          <label class="block space-y-2">
+            <span class="block text-xs font-headline font-bold text-light-on-surface-variant dark:text-dark-on-surface-variant">الفرع الأقرب</span>
+            <select id="nearest-branch" class="w-full h-12 px-4 rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-sm text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-0">
+              <option value="فرع 1 - عين شمس الشرقية">فرع 1 - عين شمس الشرقية - 115 شارع العشرين - عين شمس الشرقية</option>
+              <option value="فرع 2 - جسر السويس">فرع 2 - جسر السويس - 210 شارع جمال عبد الناصر</option>
+              <option value="فرع 3 - عين شمس الغربية">فرع 3 - عين شمس الغربية - 10 ش التروللي</option>
+              <option value="فرع 4 - مزلقان العشرين">فرع 4 - مزلقان العشرين - مزلقان العشرين - عين شمس الشرقية</option>
+            </select>
+          </label>
+
+          <!-- طريقة الدفع -->
+          <div class="space-y-3 pt-2">
+            <div class="text-xs font-headline font-bold text-light-on-surface-variant dark:text-dark-on-surface-variant">طريقة الدفع (كل طرق الدفع المتاحة في مصر)</div>
+            <div class="space-y-2.5" id="payment-methods-list">
+              <button data-pay="cod" type="button" class="pay-btn w-full h-14 px-5 rounded-2xl border-2 border-light-primary dark:border-dark-primary bg-light-surface dark:bg-dark-surface flex items-center justify-between font-headline font-bold text-sm transition-colors">
+                <span class="pay-radio w-5 h-5 rounded-full border-2 border-light-primary dark:border-dark-primary flex items-center justify-center"><span class="w-2.5 h-2.5 rounded-full bg-light-primary dark:bg-dark-primary"></span></span>
+                <span>كاش عند الاستلام</span>
+              </button>
+              <button data-pay="instapay" type="button" class="pay-btn w-full h-14 px-5 rounded-2xl border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface flex items-center justify-between font-headline font-bold text-sm transition-colors">
+                <span class="pay-radio w-5 h-5 rounded-full border-2 border-light-on-surface-variant dark:border-dark-on-surface-variant flex items-center justify-center"></span>
+                <span>انستا باي (InstaPay)</span>
+              </button>
+              <button data-pay="vodafone_cash" type="button" class="pay-btn w-full h-14 px-5 rounded-2xl border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface flex items-center justify-between font-headline font-bold text-sm transition-colors">
+                <span class="pay-radio w-5 h-5 rounded-full border-2 border-light-on-surface-variant dark:border-dark-on-surface-variant flex items-center justify-center"></span>
+                <span>فودافون كاش</span>
+              </button>
+              <button data-pay="orange_cash" type="button" class="pay-btn w-full h-14 px-5 rounded-2xl border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface flex items-center justify-between font-headline font-bold text-sm transition-colors">
+                <span class="pay-radio w-5 h-5 rounded-full border-2 border-light-on-surface-variant dark:border-dark-on-surface-variant flex items-center justify-center"></span>
+                <span>أورنج كاش</span>
+              </button>
+              <button data-pay="etisalat_cash" type="button" class="pay-btn w-full h-14 px-5 rounded-2xl border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface flex items-center justify-between font-headline font-bold text-sm transition-colors">
+                <span class="pay-radio w-5 h-5 rounded-full border-2 border-light-on-surface-variant dark:border-dark-on-surface-variant flex items-center justify-center"></span>
+                <span>اتصالات كاش</span>
+              </button>
+              <button data-pay="visa" type="button" class="pay-btn w-full h-14 px-5 rounded-2xl border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface flex items-center justify-between font-headline font-bold text-sm transition-colors">
+                <span class="pay-radio w-5 h-5 rounded-full border-2 border-light-on-surface-variant dark:border-dark-on-surface-variant flex items-center justify-center"></span>
+                <span>فيزا / بطاقة بنكية (Visa)</span>
+              </button>
+            </div>
+            <div id="pay-extra" class="hidden p-5 rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline space-y-4">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <label id="pay-ref-label" class="block text-xs font-headline font-bold text-light-on-surface-variant dark:text-dark-on-surface-variant">رقم المحفظة / حساب InstaPay / رقم البطاقة</label>
+                  <input id="pay-ref" type="text" placeholder="مثال: 010xxxxxxxx أو user@instapay" class="w-full h-11 px-4 rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-sm">
+                </div>
+                <div class="space-y-1.5">
+                  <label class="block text-xs font-headline font-bold text-light-on-surface-variant dark:text-dark-on-surface-variant">رقم العملية / المرجع (Reference ID)</label>
+                  <input id="pay-tx-id" type="text" placeholder="أدخل رقم مرجع التحويل" class="w-full h-11 px-4 rounded-xl bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-sm">
+                </div>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+                <div class="space-y-2 p-3.5 rounded-xl border border-dashed border-light-outline dark:border-dark-primary/40 bg-light-surface-container dark:bg-dark-surface-container">
+                  <label class="block text-xs font-headline font-bold">صورة اسكرين التحويل / الدفع</label>
+                  <label for="pay-screenshot" class="inline-flex items-center justify-center gap-2 w-full h-10 px-4 rounded-xl bg-light-primary dark:bg-dark-primary text-white text-xs font-headline font-bold cursor-pointer hover:opacity-90 transition">
+                    <span>رفع صورة الاسكرين</span>
+                  </label>
+                  <input id="pay-screenshot" type="file" accept="image/*" class="hidden" onchange="window.handleCheckoutFileUpload(this, &#39;payment-proofs&#39;, &#39;pay-screenshot-status&#39;)">
+                  <p id="pay-screenshot-status" class="text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">لم يتم اختيار صورة بعد</p>
+                </div>
+                <div class="space-y-2 p-3.5 rounded-xl border border-dashed border-light-outline dark:border-dark-primary/40 bg-light-surface-container dark:bg-dark-surface-container">
+                  <label class="block text-xs font-headline font-bold">رفع المستندات (فاتورة / إثبات شخصية / PDF)</label>
+                  <label for="pay-document" class="inline-flex items-center justify-center gap-2 w-full h-10 px-4 rounded-xl border border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary text-xs font-headline font-bold cursor-pointer hover:opacity-90 transition">
+                    <span>رفع مستند</span>
+                  </label>
+                  <input id="pay-document" type="file" accept="image/*,.pdf,.doc,.docx" class="hidden" onchange="window.handleCheckoutFileUpload(this, &#39;payment-docs&#39;, &#39;pay-document-status&#39;)">
+                  <p id="pay-document-status" class="text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">لم يتم اختيار مستند بعد</p>
+                </div>
+              </div>
+              <input type="hidden" id="pay-screenshot-url" value>
+              <input type="hidden" id="pay-document-url" value>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Order Summary & My Orders -->
+      <aside class="lg:col-span-5 space-y-6">
+        <div class="rounded-3xl border border-light-outline dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container p-6 space-y-4">
+          <h2 class="text-lg font-headline font-extrabold">ملخص الطلب</h2>
+          <div class="space-y-2 text-sm">
+            <div class="flex items-center justify-between">
+              <span>iPhone 16 Pro Max 256GB × 1</span>
+              <span class="font-bold tabular-nums">68,500 ج.م</span>
+            </div>
+            <div class="flex items-center justify-between gap-3 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <select id="shipping-select" class="h-9 px-3 rounded-xl bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-xs font-headline font-bold text-light-on-surface dark:text-dark-on-surface focus:ring-0">
+                <option value="0">توصيل داخل القاهرة فقط</option>
+                <option value="0">الاستلام من الفرع</option>
+              </select>
+              <span id="shipping-cost-label" class="text-dark-offer font-bold tabular-nums">مجاني</span>
+            </div>
+            <div id="discount-row" class="hidden flex items-center justify-between text-dark-offer font-bold">
+              <span>الخصم</span>
+              <span id="discount-val" class="tabular-nums">- 0 ج.م</span>
+            </div>
+          </div>
+
+          <div class="flex gap-2 pt-2">
+            <input id="coupon-input" type="text" placeholder="كود الخصم (مثال: SOUQ10)" class="flex-1 h-10 px-4 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-xs">
+            <button id="apply-coupon" type="button" class="px-4 h-10 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary text-xs font-headline font-bold">تطبيق</button>
+          </div>
+
+          <div class="pt-3 border-t border-light-outline dark:border-dark-outline flex items-center justify-between font-headline font-black text-lg">
+            <span>الإجمالي النهائي</span>
+            <span id="final-total" class="text-light-primary dark:text-dark-primary tabular-nums">68,500 ج.م</span>
+          </div>
+
+          <button id="confirm-order-btn" type="button" class="w-full h-12 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-headline font-extrabold text-sm">
+            تأكيد وإرسال الطلب
+          </button>
+          <div id="order-status-msg" class="hidden text-center text-xs font-headline font-bold text-dark-offer"></div>
+        </div>
+
+        <!-- Recent Orders & Loyalty Points (طلباتي) -->
+        <div class="rounded-3xl border border-light-outline dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-headline font-black text-lg">طلباتي</h3>
+            <span id="loyalty-badge" class="px-2.5 py-1 rounded-full bg-light-primary/10 text-light-primary dark:bg-dark-primary/15 dark:text-dark-primary text-xs font-headline font-bold tabular-nums">نقاطي: 0</span>
+          </div>
+          <div id="recent-orders-list" class="space-y-3">
+            <div class="p-4 rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline flex items-center justify-between gap-4">
+              <div class="space-y-1">
+                <div class="font-headline font-extrabold text-sm">طلب #SQ-46421</div>
+                <div class="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">2026-12-10 • Andrew</div>
+              </div>
+              <div class="text-left space-y-1.5 shrink-0">
+                <span class="inline-block px-3 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-primary dark:text-dark-primary text-xs font-headline font-bold">new</span>
+                <div class="font-headline font-black text-sm text-light-primary dark:text-dark-primary tabular-nums">18,999 ج.م</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lucky Wheel Card -->
+        <div class="rounded-3xl border border-light-outline dark:border-dark-primary/30 bg-light-surface-container dark:bg-dark-surface-container p-6 flex flex-col gap-4">
+          <div class="space-y-1">
+            <div class="inline-flex items-center gap-1.5 text-xs font-headline font-bold text-light-primary dark:text-dark-primary">
+              <span class="material-symbols-outlined text-base">casino</span>
+              <span>عجلة حظ سوق العصر</span>
+            </div>
+            <h2 class="font-headline font-extrabold text-lg">جرّب حظك واكسب خصم فوري قبل إتمام الطلب</h2>
+            <p id="wheel-result" class="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">اضغط &#34;لف العجلة&#34; للحصول على كود خصم إضافي</p>
+          </div>
+          <a href="../25_web_lucky_wheel_desktop/code.html" class="inline-flex items-center justify-center gap-2 w-full h-11 px-6 rounded-2xl bg-gradient-to-l from-amber-500 to-orange-500 text-white font-headline font-bold text-sm hover:opacity-90 transition"><span>افتح صفحة عجلة الحظ</span><span class="material-symbols-outlined text-base">casino</span></a>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="border-t border-light-outline dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container py-6 px-6 text-center text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant font-headline font-bold">
+      © 2026 سوق العصر (Souq El-Asr) — مع سوق العصر انت دايما مميز
+    </footer>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://odpbixpyaupnsaoftvme.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_r3iulM9iFjGinUTnV6OFCw_e-ECVISz';
+    const headers = { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY, Range: '0-9999' };
+    let baseTotal = 0;
+    let discountAmount = 0;
+    let shippingCost = 0;
+    let selectedPayMethod = 'cash';
+    let wonPrizeLabel = '';
+    let cartItems = [];
+    let wheelPrizes = [];
+
+    function escHtml(s) {
+      return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    try {
+      cartItems = JSON.parse(localStorage.getItem('souq_web_cart') || '[]');
+      const checkoutCartEl = document.getElementById('checkout-cart-items');
+      if (cartItems.length > 0) {
+        baseTotal = cartItems.reduce((sum, c) => sum + Number(c.price || 0) * Number(c.qty || 1), 0);
+        if (checkoutCartEl) {
+          checkoutCartEl.innerHTML = cartItems.map(c => `
+            <div class="flex items-center justify-between py-1.5 border-b border-light-outline/50 dark:border-dark-outline/50 last:border-none gap-3">
+              <div>
+                <div class="font-headline font-bold text-light-on-surface dark:text-dark-on-surface">${escHtml(c.name)} × ${c.qty}</div>
+              </div>
+              <span class="font-headline font-bold text-light-primary dark:text-dark-primary tabular-nums">${(Number(c.price || 0) * Number(c.qty || 1)).toLocaleString('en-US')} ج.م</span>
+            </div>
+          `).join('');
+        }
+        const firstRow = document.querySelector('aside .space-y-2.text-sm > div:first-child');
+        if (firstRow) {
+          firstRow.outerHTML = cartItems.map(c => `
+            <div class="flex items-center justify-between gap-2">
+              <span>${escHtml(c.name)} × ${c.qty}</span>
+              <span class="font-bold tabular-nums">${(Number(c.price || 0) * Number(c.qty || 1)).toLocaleString('en-US')} ج.م</span>
+            </div>
+          `).join('');
+        }
+        document.getElementById('final-total').textContent = baseTotal.toLocaleString('en-US') + ' ج.م';
+      } else {
+        const firstRow = document.querySelector('aside .space-y-2.text-sm > div:first-child');
+        if (firstRow) firstRow.innerHTML = `<span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">السلة فارغة</span><span class="font-bold tabular-nums">0 ج.م</span>`;
+        document.getElementById('final-total').textContent = '0 ج.م';
+      }
+    } catch (e) {}
+
+    document.getElementById('theme-btn')?.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('souq_elasr_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    });
+
+    function bindPaymentButtons(methodsMap) {
+      document.querySelectorAll('.pay-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedPayMethod = btn.dataset.pay || 'cash';
+          document.querySelectorAll('.pay-btn').forEach(b => {
+            b.className = 'pay-btn w-full h-14 px-5 rounded-2xl border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface flex items-center justify-between font-headline font-bold text-sm transition-colors';
+            const radio = b.querySelector('.pay-radio');
+            if (radio) {
+              radio.className = 'pay-radio w-5 h-5 rounded-full border-2 border-light-on-surface-variant dark:border-dark-on-surface-variant flex items-center justify-center';
+              radio.innerHTML = '';
+            }
+          });
+          btn.className = 'pay-btn w-full h-14 px-5 rounded-2xl border-2 border-light-primary dark:border-dark-primary bg-light-surface dark:bg-dark-surface flex items-center justify-between font-headline font-bold text-sm transition-colors';
+          const activeRadio = btn.querySelector('.pay-radio');
+          if (activeRadio) {
+            activeRadio.className = 'pay-radio w-5 h-5 rounded-full border-2 border-light-primary dark:border-dark-primary flex items-center justify-center';
+            activeRadio.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-light-primary dark:bg-dark-primary"></span>';
+          }
+          const isCash = selectedPayMethod === 'cash' || selectedPayMethod === 'cod';
+          const extraBox = document.getElementById('pay-extra');
+          extraBox.classList.toggle('hidden', isCash);
+          const info = methodsMap && methodsMap[selectedPayMethod];
+          if (info && !isCash) {
+            const refInput = document.getElementById('pay-ref');
+            if (refInput && info.instructions) refInput.placeholder = info.instructions;
+          }
+        });
+      });
+    }
+    bindPaymentButtons({});
+
+    function refreshTotals() {
+      const fin = Math.max(0, baseTotal + shippingCost - discountAmount);
+      document.getElementById('final-total').textContent = fin.toLocaleString('en-US') + ' ج.م';
+      document.getElementById('shipping-cost-label').textContent = shippingCost > 0 ? shippingCost.toLocaleString('en-US') + ' ج.م' : 'مجاني';
+      if (discountAmount > 0) {
+        document.getElementById('discount-row').classList.remove('hidden');
+        document.getElementById('discount-val').textContent = '- ' + discountAmount.toLocaleString('en-US') + ' ج.م';
+      }
+    }
+
+    document.getElementById('shipping-select').addEventListener('change', (e) => {
+      shippingCost = Number(e.target.value || 0);
+      refreshTotals();
+    });
+
+    document.getElementById('apply-coupon').addEventListener('click', async () => {
+      const code = document.getElementById('coupon-input').value.trim().toUpperCase();
+      if (!code) return;
+      try {
+        const rpcRes = await fetch(`${SUPABASE_URL}/rest/v1/rpc/verify_coupon`, {
+          method: 'POST',
+          headers: { ...headers, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_code: code })
+        });
+        if (rpcRes.ok) {
+          const c = await rpcRes.json();
+          if (c && c.valid) {
+            discountAmount = c.discount_type === 'percent'
+              ? Math.round(baseTotal * (Number(c.discount_value || 0) / 100))
+              : Number(c.discount_value || 0);
+            refreshTotals();
+            return;
+          }
+        }
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/coupons?code=eq.${encodeURIComponent(code)}&select=*`, { headers });
+        if (res.ok) {
+          const rows = await res.json();
+          if (rows[0] && !rows[0].is_used) {
+            const c = rows[0];
+            discountAmount = c.discount_percent ? Math.round(baseTotal * (Number(c.discount_percent) / 100)) : Number(c.discount_value || c.discount_amount || c.value || 0);
+            refreshTotals();
+          }
+        }
+      } catch (e) {}
+    });
+
+    document.getElementById('spin-btn')?.addEventListener('click', async () => {
+      if (wheelPrizes.length === 0) {
+        document.getElementById('wheel-result').textContent = 'جاري تحميل جوائز عجلة الحظ من قاعدة البيانات...';
+        return;
+      }
+      const pick = wheelPrizes[Math.floor(Math.random() * wheelPrizes.length)];
+      wonPrizeLabel = pick.label;
+      document.getElementById('wheel-result').textContent = `مبروك! كسبت: ${pick.label}`;
+      if (pick.type === 'discount' || pick.val > 0) {
+        discountAmount = Number(pick.val || 0);
+        refreshTotals();
+      }
+      try {
+        await fetch(`${SUPABASE_URL}/rest/v1/wheel_spins`, {
+          method: 'POST',
+          headers: { ...headers, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prize_name: pick.label, prize_value: pick.val })
+        });
+      } catch (e) {}
+    });
+
+    async function loadOrdersAndLoyalty() {
+      try {
+        const [oRes, lRes, sRes, wRes, bRes, pmRes] = await Promise.all([
+          fetch(`${SUPABASE_URL}/rest/v1/orders?order=created_at.desc&select=*`, { headers }),
+          fetch(`${SUPABASE_URL}/rest/v1/loyalty_points?order=created_at.desc&select=*`, { headers }),
+          fetch(`${SUPABASE_URL}/rest/v1/shipping_options?is_active=eq.true&select=*`, { headers }),
+          fetch(`${SUPABASE_URL}/rest/v1/wheel_prizes?is_active=eq.true&select=*`, { headers }),
+          fetch(`${SUPABASE_URL}/rest/v1/branches?is_visible=eq.true&order=sort_order.asc&select=*`, { headers }),
+          fetch(`${SUPABASE_URL}/rest/v1/payment_methods?is_active=eq.true&select=*`, { headers })
+        ]);
+        if (bRes.ok) {
+          const branches = await bRes.json();
+          if (branches.length > 0) {
+            const branchSel = document.getElementById('nearest-branch');
+            if (branchSel) {
+              branchSel.innerHTML = branches.map(b => {
+                const label = [b.name, b.address].filter(Boolean).join(' - ');
+                return `<option value="${escHtml(b.name || label)}">${escHtml(label)}</option>`;
+              }).join('');
+            }
+          }
+        }
+        if (pmRes.ok) {
+          const methods = await pmRes.json();
+          if (Array.isArray(methods) && methods.length > 0) {
+            const methodsMap = {};
+            methods.forEach(m => { methodsMap[m.code || m.id] = m; });
+            selectedPayMethod = methods[0].code || methods[0].name || 'cash';
+            document.getElementById('payment-methods-list').innerHTML = methods.map((m, idx) => `
+              <button data-pay="${escHtml(m.code || m.name)}" type="button" class="pay-btn w-full h-14 px-5 rounded-2xl ${idx === 0 ? 'border-2 border-light-primary dark:border-dark-primary' : 'border border-light-outline dark:border-dark-outline'} bg-light-surface dark:bg-dark-surface flex items-center justify-between font-headline font-bold text-sm transition-colors">
+                <span class="pay-radio w-5 h-5 rounded-full border-2 ${idx === 0 ? 'border-light-primary dark:border-dark-primary' : 'border-light-on-surface-variant dark:border-dark-on-surface-variant'} flex items-center justify-center">${idx === 0 ? '<span class="w-2.5 h-2.5 rounded-full bg-light-primary dark:bg-dark-primary"></span>' : ''}</span>
+                <span>${escHtml(m.name)}</span>
+              </button>
+            `).join('');
+            bindPaymentButtons(methodsMap);
+          }
+        }
+        if (oRes.ok) {
+          const orders = await oRes.json();
+          const box = document.getElementById('recent-orders-list');
+          if (orders.length > 0) {
+            box.innerHTML = orders.map(o => {
+              const dateStr = (o.created_at || '').slice(0, 10) || '';
+              const orderCode = o.order_number ? `طلب #${o.order_number}` : `طلب #${String(o.id || '').slice(0, 8)}`;
+              const amount = Number(o.final_price ?? o.total_price ?? o.total ?? 0).toLocaleString('en-US');
+              const statusTxt = o.tracking_note || o.status || o.tracking_status || 'قيد المراجعة';
+              return `
+                <div class="p-4 rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline flex items-center justify-between gap-4">
+                  <div class="space-y-1">
+                    <div class="font-headline font-extrabold text-sm">${escHtml(orderCode)}</div>
+                    <div class="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">${escHtml(dateStr)} • ${escHtml(o.customer_name || 'عميل سوق العصر')}</div>
+                  </div>
+                  <div class="text-left space-y-1.5 shrink-0">
+                    <span class="inline-block px-3 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-primary dark:text-dark-primary text-xs font-headline font-bold">${escHtml(statusTxt)}</span>
+                    <div class="font-headline font-black text-sm text-light-primary dark:text-dark-primary tabular-nums">${amount} ج.م</div>
+                  </div>
+                </div>
+              `;
+            }).join('');
+          } else {
+            box.innerHTML = `<div class="text-center py-6 text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant font-headline font-bold">لا توجد طلبات مسجلة حالياً</div>`;
+          }
+        }
+        if (lRes.ok) {
+          const loy = await lRes.json();
+          const totalPts = Array.isArray(loy) ? loy.reduce((s, r) => s + Number(r.points || 0), 0) : 0;
+          document.getElementById('loyalty-badge').textContent = `نقاطي: ${totalPts}`;
+        }
+        if (sRes.ok) {
+          const opts = await sRes.json();
+          if (opts.length > 0) {
+            const sel = document.getElementById('shipping-select');
+            sel.innerHTML = opts.map(s => `<option value="${Number(s.price || 0)}">${escHtml(s.name || 'شحن')}</option>`).join('');
+            shippingCost = Number(sel.value || 0);
+            refreshTotals();
+          }
+        }
+        if (wRes.ok) {
+          const prizes = await wRes.json();
+          if (prizes.length > 0) {
+            wheelPrizes = prizes.map(p => ({
+              label: p.prize_name || p.title || p.name || 'جائزة خصم من سوق العصر',
+              type: p.prize_type || 'discount',
+              val: Number(p.prize_value || p.discount_amount || p.value || 0)
+            }));
+          }
+        }
+      } catch (e) {}
+    }
+
+    document.getElementById('confirm-order-btn').addEventListener('click', async () => {
+      const msg = document.getElementById('order-status-msg');
+      const name = document.getElementById('cust-name').value.trim() || 'عميل الويب';
+      const phone = document.getElementById('cust-phone').value.trim() || '01000000000';
+      const address = document.getElementById('cust-address').value.trim() || 'القاهرة';
+      const payRef = document.getElementById('pay-ref').value.trim();
+      const finalPrice = Math.max(0, baseTotal + shippingCost - discountAmount);
+      const orderNumber = 'WEB-' + Date.now().toString().slice(-6);
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/orders`, {
+          method: 'POST',
+          headers: { ...headers, 'Content-Type': 'application/json', Prefer: 'return=representation' },
+          body: JSON.stringify({
+            order_number: orderNumber,
+            customer_name: name,
+            customer_phone: phone,
+            customer_address: address,
+            total_price: baseTotal,
+            discount: discountAmount,
+            final_price: finalPrice,
+            payment_method: selectedPayMethod,
+            payment_reference: payRef || null,
+            delivery_type: shippingCost > 0 ? 'delivery' : 'pickup',
+            wheel_spin_used: Boolean(wonPrizeLabel),
+            wheel_prize: wonPrizeLabel || null,
+            status: 'pending'
+          })
+        });
+        if (res.ok && cartItems.length > 0) {
+          const created = await res.json();
+          const orderId = created[0]?.id;
+          if (orderId) {
+            await fetch(`${SUPABASE_URL}/rest/v1/order_items`, {
+              method: 'POST',
+              headers: { ...headers, 'Content-Type': 'application/json' },
+              body: JSON.stringify(cartItems.map(c => ({
+                order_id: orderId,
+                product_id: String(c.id || '').startsWith('acc_') ? null : c.id,
+                product_name: c.code ? `${c.name} [كود: ${c.code}]` : c.name,
+                quantity: Number(c.qty || 1),
+                price: Number(c.price || 0)
+              })))
+            });
+          }
+        }
+        localStorage.removeItem('souq_web_cart');
+        loadOrdersAndLoyalty();
+      } catch (e) {}
+      msg.classList.remove('hidden');
+      msg.textContent = `تم تسجيل طلبك رقم ${orderNumber} بنجاح! سيتم التواصل معك لتأكيد التوصيل.`;
+    });
+
+    loadOrdersAndLoyalty();
+  </script>
+<script id="souq-web-i18n">
+(function () {
+  var WEB_I18N_KEY = {
+    topBanner: "With Souq El-Asr you are always special — Big Friday Offers & Exclusive Discounts",
+    cartLabel: "Cart",
+    navHome: "Home",
+    navPhones: "Phones",
+    navAcc: "Accessories",
+    navBranches: "Branches & Support",
+    trustText: "Fast delivery within Cairo only • Cash on delivery or online",
+    heroBadge: "Exclusive Friday Offers",
+    heroTitle: "Latest Smartphones & Original Accessories at the Best Price in Egypt",
+    heroDesc: "Browse the latest Apple, Samsung & Xiaomi releases with official warranty, fast home delivery or pickup from the nearest branch.",
+    heroCta: "Browse Products Now",
+    heroAiCta: "Ask Smart Assistant",
+    sideTitle: "You Are Always Special",
+    sideSub: "Don't forget to ask about your gift",
+    statProducts: "Products available now",
+    statReturn: "Exchange & Return",
+    couponTitle: "Friday Promo Code",
+    branch1Title: "Authorized Souq El-Asr Branches",
+    warrantyTitle: "Official Warranty & Tax Invoice",
+    supportTitle: "Technical Support & 24/7 AI Assistant"
+  };
+
+  var WEB_DICT_EN = {
+    "تسجيل الدخول": "Login",
+    "إنشاء حساب": "Create Account",
+    "إنشاء حساب جديد": "Create New Account",
+    "برقم الموبايل": "By Mobile Number",
+    "الدخول برقم الموبايل": "Login with Mobile Number",
+    "دخول برقم الموبايل": "Login with Mobile Number",
+    "الاسم الكامل": "Full Name",
+    "رقم الموبايل": "Mobile Number",
+    "رقم الموبايل أو البريد الإلكتروني": "Mobile Number or Email",
+    "كلمة المرور": "Password",
+    "المتابعة كزائر للمتجر ←": "Continue as Guest →",
+    "تتبع طلباتي": "Track My Orders",
+    "QR المتجر": "Store QR",
+    "السلة": "Cart",
+    "الرئيسية": "Home",
+    "الموبايلات": "Phones",
+    "الإكسسوارات": "Accessories",
+    "الطلبات وعجلة الحظ": "Orders & Lucky Wheel",
+    "ايفنت سوق العصر": "Souq El-Asr Event",
+    "مقارنة المنتجات": "Compare Products",
+    "الفروع والدعم": "Branches & Support",
+    "صيانه": "Repair",
+    "القائمة": "Menu",
+    "المنتجات": "Products",
+    "العجلة": "Lucky Wheel",
+    "المفضلة": "Favorites",
+    "الإعدادات": "Settings",
+    "العودة للمتجر": "Back to Store",
+    "فيديو المتجر وفعاليات سوق العصر": "Store Video & Souq El-Asr Events",
+    "عرض صفحة الفعالية ←": "View Event Page →",
+    "أحدث الهواتف الذكية والإكسسوارات الأصلية بأقوى سعر في مصر": "Latest Smartphones & Original Accessories at the Best Price in Egypt",
+    "تصفح المنتجات الآن": "Browse Products Now",
+    "اسأل المساعد الذكي": "Ask Smart Assistant",
+    "انت دايما مميز": "You Are Always Special",
+    "ماتنساش تسال عن هديتك": "Don't forget to ask about your gift",
+    "نسخ الكود": "Copy Code",
+    "تم النسخ": "Copied",
+    "الكل": "All",
+    "جديد": "New",
+    "مستعمل": "Used",
+    "إكسسوارات": "Accessories",
+    "أضف للسلة": "Add to Cart",
+    "تفاصيل المنتج": "Product Details",
+    "فروع سوق العصر المعتمدة": "Authorized Souq El-Asr Branches",
+    "الدعم والتواصل": "Support & Contact",
+    "محادثة مباشرة": "Live Chat",
+    "اتصال مباشر": "Direct Call",
+    "واتساب": "WhatsApp",
+    "سياسة الاستبدال والاسترجاع": "Exchange & Return Policy",
+    "عن سوق العصر": "About Souq El-Asr",
+    "لوحة تحكم المالك": "Owner Admin Dashboard",
+    "مساعد AI": "AI Assistant",
+    "إغلاق": "Close",
+    "إتمام الطلب": "Checkout",
+    "طلباتي": "My Orders",
+    "عجلة الحظ": "Lucky Wheel",
+    "العب عجلة الحظ": "Spin the Lucky Wheel"
+  };
+
+  var origDataI18n = new WeakMap();
+  var origTextNodes = new WeakMap();
+  var origPlaceholders = new WeakMap();
+
+  function applyWebLang(lang) {
+    var isEn = lang === "en";
+    document.documentElement.lang = isEn ? "en" : "ar";
+    document.documentElement.dir = isEn ? "ltr" : "rtl";
+
+    var langBtn = document.getElementById("lang-btn");
+    if (langBtn) langBtn.textContent = isEn ? "AR" : "EN";
+    var settingsLbl = document.getElementById("settings-lang-label");
+    if (settingsLbl) settingsLbl.textContent = isEn ? "English" : "العربية";
+
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n");
+      if (!origDataI18n.has(el)) origDataI18n.set(el, el.textContent);
+      if (isEn && WEB_I18N_KEY[key]) {
+        el.textContent = WEB_I18N_KEY[key];
+      } else if (!isEn) {
+        el.textContent = origDataI18n.get(el);
+      }
+    });
+
+    document.querySelectorAll("input[placeholder], textarea[placeholder]").forEach(function (el) {
+      if (!origPlaceholders.has(el)) origPlaceholders.set(el, el.getAttribute("placeholder") || "");
+      var orig = origPlaceholders.get(el);
+      if (isEn) {
+        if (orig.indexOf("ابحث") !== -1) el.setAttribute("placeholder", "Search phones, accessories, or brands...");
+      } else {
+        el.setAttribute("placeholder", orig);
+      }
+    });
+
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    var node;
+    while ((node = walker.nextNode())) {
+      var p = node.parentElement;
+      if (!p || p.tagName === "SCRIPT" || p.tagName === "STYLE" || p.hasAttribute("data-i18n")) continue;
+      if (p.classList && p.classList.contains("material-symbols-outlined")) continue;
+      var raw = node.nodeValue;
+      var trimmed = raw.trim();
+      if (!trimmed) continue;
+      if (!origTextNodes.has(node)) origTextNodes.set(node, raw);
+      if (isEn) {
+        if (WEB_DICT_EN[trimmed]) {
+          node.nodeValue = raw.replace(trimmed, WEB_DICT_EN[trimmed]);
+        }
+      } else {
+        node.nodeValue = origTextNodes.get(node);
+      }
+    }
+  }
+
+  window.applySouqWebLang = applyWebLang;
+  window.toggleSouqWebLang = function () {
+    var next = document.documentElement.lang === "en" ? "ar" : "en";
+    try { localStorage.setItem("souq_elasr_lang", next); } catch (e) {}
+    applyWebLang(next);
+  };
+
+  function bindLangButtons() {
+    var btn = document.getElementById("lang-btn");
+    if (btn && !btn.dataset.souqLangBound) {
+      btn.dataset.souqLangBound = "1";
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        window.toggleSouqWebLang();
+      });
+    }
+    var sBtn = document.getElementById("settings-lang-btn");
+    if (sBtn && !sBtn.dataset.souqLangBound) {
+      sBtn.dataset.souqLangBound = "1";
+      sBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        window.toggleSouqWebLang();
+      });
+    }
+  }
+
+  var saved = "ar";
+  try { saved = localStorage.getItem("souq_elasr_lang") || "ar"; } catch (e) {}
+  bindLangButtons();
+  if (saved === "en") applyWebLang("en");
+})();
+</script>
+<script id="souq-route-resolver">
+(function () {
+  var ROUTE_MAP = {
+    '16_web_storefront_desktop/code.html': '16_web_storefront_desktop/code.html',
+    '17_web_product_details_desktop/code.html': '17_web_product_details_desktop/code.html',
+    '18_web_checkout_orders_desktop/code.html': '18_web_checkout_orders_desktop/code.html',
+    '19_web_owner_admin_dashboard_desktop/code.html': '19_web_owner_admin_dashboard_desktop/code.html',
+    '20_web_login_account_desktop/code.html': '20_web_login_account_desktop/code.html',
+    '21_web_branches_support_desktop/code.html': '21_web_branches_support_desktop/code.html',
+    '22_web_event_comparison_desktop/code.html': '22_web_event_comparison_desktop/code.html',
+    '23_web_about_store_return_policy_desktop/code.html': '23_web_about_store_return_policy_desktop/code.html',
+    '24_web_product_comparison_desktop/code.html': '24_web_product_comparison_desktop/code.html'
+  };
+  function isWorkspaceMode() {
+    var p = (window.location && window.location.pathname) || '';
+    return p.indexOf('/screens/') !== -1;
+  }
+  function isRootLevel() {
+    var p = (window.location && window.location.pathname) || '/';
+    return p === '/' || p === '/index.html' || p === '/index';
+  }
+  function resolveUrl(href) {
+    if (!href || typeof href !== 'string' || isWorkspaceMode()) return href;
+    for (var key in ROUTE_MAP) {
+      if (Object.prototype.hasOwnProperty.call(ROUTE_MAP, key)) {
+        var idx = href.indexOf(key);
+        if (idx !== -1) {
+          var suffix = href.slice(idx + key.length);
+          return (isRootLevel() ? './' : '../') + ROUTE_MAP[key] + suffix;
+        }
+      }
+    }
+    return href;
+  }
+  window.souqResolveUrl = resolveUrl;
+  function rewriteLinks(root) {
+    if (isWorkspaceMode()) return;
+    var anchors = (root || document).querySelectorAll('a[href]');
+    for (var i = 0; i < anchors.length; i++) {
+      var raw = anchors[i].getAttribute('href');
+      var next = resolveUrl(raw);
+      if (next && next !== raw) anchors[i].setAttribute('href', next);
+    }
+  }
+  rewriteLinks(document);
+  document.addEventListener('click', function (e) {
+    if (isWorkspaceMode()) return;
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var raw = a.getAttribute('href');
+    var next = resolveUrl(raw);
+    if (next && next !== raw) a.setAttribute('href', next);
+  }, true);
+})();
+</script>
+
+
+
+<script>
+// === Souq El-Asr: Gift Cards Integration (gift_cards) ===
+(function() {
+  const URL = "https://odpbixpyaupnsaoftvme.supabase.co";
+  const KEY = "sb_publishable_r3iulM9iFjGinUTnV6OFCw_e-ECVISz";
+  const headers = { "apikey": KEY, "Authorization": "Bearer " + KEY, "Content-Type": "application/json", "Prefer": "return=representation" };
+
+  window.applyGiftCard = async function(code, currentTotal) {
+    const cleanCode = (code || "").trim().toUpperCase();
+    if (!cleanCode) return { ok: false, message: "أدخل كود بطاقة الهدية" };
+    let cardBalance = null;
+    let cardId = null;
+    try {
+      const rpcRes = await fetch(`${URL}/rest/v1/rpc/verify_gift_card`, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ p_code: cleanCode })
+      });
+      if (rpcRes.ok) {
+        const rpcData = await rpcRes.json();
+        if (rpcData && rpcData.valid) {
+          cardBalance = Number(rpcData.balance || 0);
+        } else if (rpcData && rpcData.valid === false) {
+          return { ok: false, message: "بطاقة الهدية غير صالحة أو منتهية" };
+        }
+      }
+    } catch (e) {}
+
+    if (cardBalance === null) {
+      const res = await fetch(`${URL}/rest/v1/gift_cards?code=eq.${encodeURIComponent(cleanCode)}&is_active=eq.true&select=*`, { headers });
+      const rows = await res.json();
+      const card = Array.isArray(rows) ? rows[0] : null;
+      if (!card) return { ok: false, message: "بطاقة الهدية غير صالحة أو منتهية" };
+      cardBalance = Number(card.balance || 0);
+      cardId = card.id;
+    }
+
+    if (cardBalance <= 0) return { ok: false, message: "رصيد البطاقة مستنفد" };
+
+    const discount = Math.min(cardBalance, Number(currentTotal || 0));
+    const remainingBalance = cardBalance - discount;
+
+    if (cardId) {
+      try {
+        await fetch(`${URL}/rest/v1/gift_cards?id=eq.${cardId}`, {
+          method: "PATCH",
+          headers,
+          body: JSON.stringify({ balance: remainingBalance, is_active: remainingBalance > 0 })
+        });
+      } catch (e) {}
+    }
+    return { ok: true, discount, remainingBalance };
+  };
+})();
+</script>
+
+
+<script>
+window.handleCheckoutFileUpload = async function(input, folder, statusId) {
+  const file = input.files && input.files[0];
+  const statusEl = document.getElementById(statusId);
+  if (!file) return;
+  if (statusEl) statusEl.textContent = "جاري الرفع: " + file.name;
+  try {
+    const URL = "https://odpbixpyaupnsaoftvme.supabase.co";
+    const KEY = "sb_publishable_r3iulM9iFjGinUTnV6OFCw_e-ECVISz";
+    const path = `${folder}/${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
+    const res = await fetch(`${URL}/storage/v1/object/product-images/${path}`, {
+      method: "POST",
+      headers: { "apikey": KEY, "Authorization": "Bearer " + KEY, "Content-Type": file.type || "application/octet-stream" },
+      body: file
+    });
+    if (res.ok) {
+      const publicUrl = `${URL}/storage/v1/object/public/product-images/${path}`;
+      const hiddenId = folder === "payment-proofs" ? "pay-screenshot-url" : "pay-document-url";
+      const hiddenEl = document.getElementById(hiddenId);
+      if (hiddenEl) hiddenEl.value = publicUrl;
+      if (statusEl) statusEl.textContent = "تم الرفع بنجاح: " + file.name;
+    } else {
+      if (statusEl) statusEl.textContent = "تم حفظ الملف محلياً: " + file.name;
+    }
+  } catch (e) {
+    if (statusEl) statusEl.textContent = "تم اختيار: " + file.name;
+  }
+};
+
+document.addEventListener("click", function(e) {
+  const btn = e.target.closest(".pay-btn");
+  if (!btn) return;
+  const method = btn.getAttribute("data-pay");
+  const label = document.getElementById("pay-ref-label");
+  const input = document.getElementById("pay-ref");
+  const extra = document.getElementById("pay-extra");
+  if (extra) extra.classList.toggle("hidden", method === "cash" || method === "cod");
+  if (label && input) {
+    if (method === "instapay") {
+      label.textContent = "حساب InstaPay أو رقم الهاتف المربوط";
+      input.placeholder = "مثال: name@instapay أو 010xxxxxxxx";
+    } else if (method === "visa") {
+      label.textContent = "آخر 4 أرقام من البطاقة / اسم صاحب الكارت";
+      input.placeholder = "مثال: 4242 - Ahmed Mohamed";
+    } else {
+      label.textContent = "رقم المحفظة المحوّل منها";
+      input.placeholder = "مثال: 010xxxxxxxx";
+    }
+  }
+});
+</script>
+
+
+<style id="souq-web-mode-style">
+  html.souq-web-mode, html.souq-web-mode body { width: 1280px !important; max-width: 1280px !important; margin: 0 auto !important; overflow-x: hidden !important; }
+  html.souq-web-mode header { min-height: 0 !important; }
+  html.souq-web-mode header > div, html.souq-web-mode main { max-width: 1200px !important; width: 100% !important; margin-left: auto !important; margin-right: auto !important; padding-left: 20px !important; padding-right: 20px !important; }
+  html.souq-web-mode #web-mode-btn { min-width: 96px !important; justify-content: center !important; }
+  html.souq-web-mode .souq-gold-banner-link { margin-left: auto !important; margin-right: auto !important; justify-self: center !important; align-self: center !important; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; text-align: center !important; }
+  html.souq-mobile-mode, html.souq-mobile-mode body { width: 100% !important; max-width: 100% !important; overflow-x: hidden !important; }
+  html.souq-mobile-mode header { min-height: 70px !important; }
+  html.souq-mobile-mode header > div, html.souq-mobile-mode main { max-width: 100% !important; width: 100% !important; padding-left: 12px !important; padding-right: 12px !important; }
+  html.souq-mobile-mode .souq-gold-banner-link { width: 140px !important; height: 50px !important; }
+</style>
+<script id="souq-web-mode-script">
+(function () {
+  var KEY = 'souq_elasr_web_mode';
+  var btn = document.getElementById('web-mode-btn');
+  var icon = document.getElementById('web-mode-icon');
+  var label = document.getElementById('web-mode-label');
+  var vp = document.getElementById('souq-viewport-meta');
+  var isMobileUa = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || '') || (window.innerWidth < 1024);
+  if (isMobileUa && document.body) document.body.classList.add('souq-mobile-device');
+  function updateScale(isWeb) {
+    if (!isWeb) { document.documentElement.style.zoom = ''; return; }
+    var vw = window.innerWidth || document.documentElement.clientWidth || 390;
+    document.documentElement.style.zoom = vw < 1280 ? (vw / 1280).toFixed(4) : '';
+  }
+  function applyMode(isWeb, fromToggle) {
+    document.documentElement.classList.toggle('souq-web-mode', isWeb);
+    if (fromToggle) document.documentElement.classList.toggle('souq-mobile-mode', !isWeb);
+    else if (isWeb) document.documentElement.classList.remove('souq-mobile-mode');
+    if (vp) vp.setAttribute('content', isWeb ? 'width=1280' : 'width=device-width, initial-scale=1.0');
+    if (isWeb && document.body) document.body.classList.add('souq-mobile-device');
+    if (icon) icon.textContent = isWeb ? 'smartphone' : 'desktop_windows';
+    if (label) label.textContent = isWeb ? 'وضع الموبايل' : 'وضع الويب';
+    if (btn) { btn.title = isWeb ? 'وضع الموبايل' : 'وضع الويب'; btn.setAttribute('aria-pressed', isWeb ? 'true' : 'false'); }
+    updateScale(isWeb);
+  }
+  var saved = false;
+  try { saved = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  applyMode(saved, false);
+  window.addEventListener('resize', function () { if (document.documentElement.classList.contains('souq-web-mode')) updateScale(true); });
+  if (btn) btn.addEventListener('click', function () {
+    var next = !document.documentElement.classList.contains('souq-web-mode');
+    try { localStorage.setItem(KEY, next ? '1' : '0'); } catch (e) {}
+    applyMode(next, true);
+  });
+})();
+</script>
+
+
+  <script id="souq-web-section-search-script">
+  (function () {
+    var SECTIONS = [
+      { id: "home", title: "الرئيسية وعروض الجمعة", desc: "أقوى عروض وخصومات سوق العصر", icon: "local_offer", keywords: "رئيسية عروض الجمعة خصومات تخفيضات", href: "../16_web_storefront_desktop/code.html#catalog" },
+      { id: "phones", title: "قسم الموبايلات", desc: "أحدث الهواتف الذكية الجديدة والمستعملة", icon: "smartphone", keywords: "موبايل موبايلات هواتف تليفون ايفون سامسونج", href: "../16_web_storefront_desktop/code.html?cat=phones#catalog" },
+      { id: "tablets", title: "قسم التابلت والآيباد", desc: "تابلت وآيباد للدراسة والعمل والترفيه", icon: "tablet_mac", keywords: "تابلت تاب ايباد ipad", href: "../16_web_storefront_desktop/code.html?cat=tablets#catalog" },
+      { id: "laptops", title: "قسم اللابتوبات", desc: "لابتوبات للأعمال والألعاب والدراسة", icon: "laptop_mac", keywords: "لابتوب لابتوبات كمبيوتر", href: "../16_web_storefront_desktop/code.html?cat=laptops#catalog" },
+      { id: "accessories", title: "قسم الإكسسوارات", desc: "جرابات، شواحن، سماعات، كابلات، ساعات ذكية", icon: "headphones", keywords: "اكسسوار إكسسوارات جراب شاحن سماعة كابل باور بانك ساعة", href: "../16_web_storefront_desktop/code.html?cat=accessories#catalog" },
+      { id: "maintenance", title: "قسم الصيانة الفورية", desc: "صيانة فورية لجميع أعطال الموبايل والتابلت", icon: "build", keywords: "صيانة تصليح اعطال شاشة بطارية سوفت وير", href: "../16_web_storefront_desktop/code.html#maintenance-section" },
+      { id: "wheel", title: "عجلة الحظ والكوبونات", desc: "لف العجلة واحصل على كود خصم أو شحن مجاني", icon: "casino", keywords: "عجلة الحظ حظ كوبون كوبونات كود خصم", href: "../25_web_lucky_wheel_desktop/code.html" },
+      { id: "orders", title: "سلة المشتريات والطلبات", desc: "متابعة طلباتك وإتمام الدفع", icon: "shopping_bag", keywords: "سلة طلبات طلباتي الدفع الشراء", href: "../18_web_checkout_orders_desktop/code.html" },
+      { id: "event", title: "ايفنت وفعاليات سوق العصر", desc: "فيديوهات المتجر وأحدث الفعاليات", icon: "celebration", keywords: "ايفنت حدث فعاليات فيديو", href: "../22_web_event_comparison_desktop/code.html" },
+      { id: "compare", title: "مقارنة المنتجات", desc: "قارن المواصفات والأسعار بين الأجهزة", icon: "compare_arrows", keywords: "مقارنة قارن مواصفات", href: "../24_web_product_comparison_desktop/code.html" },
+      { id: "branches", title: "الفروع والدعم واللايف شات", desc: "عناوين فروع سوق العصر وخدمة العملاء المباشرة", icon: "storefront", keywords: "فروع عنوان دعم تواصل شات لايف شات", href: "../21_web_branches_support_desktop/code.html" },
+      { id: "account", title: "حسابي وتسجيل الدخول", desc: "إدارة حسابك وبياناتك في سوق العصر", icon: "person", keywords: "حسابي دخول تسجيل عميل", href: "../20_web_login_account_desktop/code.html" },
+      { id: "about", title: "عن المتجر وسياسة الاسترجاع", desc: "معلومات الضمان وسياسة الاستبدال والاسترجاع", icon: "info", keywords: "عن المتجر استرجاع استبدال ضمان سياسة", href: "../23_web_about_store_return_policy_desktop/code.html" }
+    ];
+    var inp = document.getElementById("section-search-input");
+    var box = document.getElementById("section-search-results");
+    var clr = document.getElementById("section-search-clear");
+    if (!inp || !box) return;
+
+    function render(q) {
+      var term = String(q || "").trim().toLowerCase();
+      if (clr) clr.classList.toggle("hidden", !term);
+      var list = term ? SECTIONS.filter(function (s) { return (s.title + " " + s.desc + " " + s.keywords).toLowerCase().indexOf(term) !== -1; }) : SECTIONS;
+      if (!list.length) {
+        box.innerHTML = "<div class=\"p-3 text-center text-xs font-headline font-bold text-light-on-surface-variant dark:text-[#A8A8B3]\">لا يوجد قسم مطابق لبحثك داخل سوق العصر</div>";
+      } else {
+        box.innerHTML = list.map(function (s) {
+          return "<a href=\"" + s.href + "\" class=\"w-full text-right px-3 py-2.5 rounded-xl hover:bg-light-surface-container dark:hover:bg-[#0B0B0F] flex items-center justify-between gap-3 no-underline\">" +
+            "<div class=\"flex items-center gap-2.5 min-w-0\">" +
+              "<span class=\"material-symbols-outlined text-lg text-light-primary dark:text-[#D4AF37] shrink-0\">" + s.icon + "</span>" +
+              "<div class=\"min-w-0\">" +
+                "<div class=\"font-headline font-bold text-xs sm:text-sm text-light-on-surface dark:text-[#FFFFFF] truncate\">" + s.title + "</div>" +
+                "<div class=\"text-[11px] text-light-on-surface-variant dark:text-[#A8A8B3] truncate\">" + s.desc + "</div>" +
+              "</div>" +
+            "</div>" +
+            "<span class=\"material-symbols-outlined text-base text-light-on-surface-variant dark:text-[#A8A8B3] shrink-0\">arrow_back</span>" +
+          "</a>";
+        }).join("");
+      }
+      box.classList.remove("hidden");
+    }
+
+    inp.addEventListener("focus", function () { render(inp.value); });
+    inp.addEventListener("input", function () { render(inp.value); });
+    inp.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        var term = inp.value.trim().toLowerCase();
+        var first = term ? SECTIONS.filter(function (s) { return (s.title + " " + s.desc + " " + s.keywords).toLowerCase().indexOf(term) !== -1; })[0] : SECTIONS[0];
+        if (first && first.href) window.location.href = first.href;
+      } else if (e.key === "Escape") {
+        box.classList.add("hidden");
+      }
+    });
+    if (clr) clr.addEventListener("click", function () { inp.value = ""; render(""); inp.focus(); });
+    document.addEventListener("click", function (e) {
+      if (!box.classList.contains("hidden") && !e.target.closest("#section-search-input") && !e.target.closest("#section-search-results") && !e.target.closest("#section-search-clear")) {
+        box.classList.add("hidden");
+      }
+    });
+  })();
+  </script>
+
+</body></html>
