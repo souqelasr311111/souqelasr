@@ -73,22 +73,7 @@
     html.souq-staff-session [data-staff-hide="storefront"],
     html.souq-staff-session #owner-header-store-btn,
     html.souq-staff-session #sidebar-home-link,
-    html.souq-staff-session #owner-subnav-dashboard-link,
-    html.souq-staff-session #admin-tab-content form:not(#admin-chat-reply-form),
-    html.souq-staff-session #admin-tab-content button[onclick*="delete"],
-    html.souq-staff-session #admin-tab-content button[onclick*="startEdit"],
-    html.souq-staff-session #admin-tab-content [data-wp-edit],
-    html.souq-staff-session #admin-tab-content [data-wp-del],
-    html.souq-staff-session #admin-tab-content [data-emp-edit],
-    html.souq-staff-session #admin-tab-content [data-emp-del],
-    html.souq-staff-session #admin-tab-content [data-mb-edit],
-    html.souq-staff-session #admin-tab-content [data-mb-del],
-    html.souq-staff-session #admin-tab-content #toggle-prod-form-btn,
-    html.souq-staff-session #admin-tab-content #product-form-wrap,
-    html.souq-staff-session #admin-tab-content #add-ship-btn,
-    html.souq-staff-session #admin-tab-content #save-maint-branch-btn,
-    html.souq-staff-session #admin-tab-content #save-maint-part-btn,
-    html.souq-staff-session #admin-tab-content #save-store-info-btn {
+    html.souq-staff-session #owner-subnav-dashboard-link {
       display: none !important;
     }
     html.souq-staff-session .souq-gold-banner-link {
@@ -468,9 +453,18 @@
   <script>
     const SUPABASE_URL = 'https://odpbixpyaupnsaoftvme.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_r3iulM9iFjGinUTnV6OFCw_e-ECVISz';
-    let _authTok = '';
-    try { _authTok = localStorage.getItem('souq_sb_access_token') || ''; } catch (e) {}
-    const headers = { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + (_authTok || SUPABASE_KEY) };
+    function getAuthToken() {
+      try { return localStorage.getItem('souq_sb_access_token') || ''; } catch (e) { return ''; }
+    }
+    function getHeaders(extra) {
+      const h = { apikey: SUPABASE_KEY };
+      const tok = getAuthToken();
+      if (tok && tok.split('.').length === 3) {
+        h.Authorization = 'Bearer ' + tok;
+      }
+      return extra ? Object.assign(h, extra) : h;
+    }
+    const headers = getHeaders();
 
     let cachedProds = [];
     let cachedBrands = [];
@@ -901,53 +895,42 @@
     async function saveEmployeeAccountsMap() {
       try { localStorage.setItem(EMP_ACCOUNTS_LS_KEY, JSON.stringify(employeeAccountsMap)); } catch (e) {}
       try {
-        const chk = await fetch(`${SUPABASE_URL}/rest/v1/store_settings?key=eq.employee_accounts&select=id`, { headers });
-        const chkRows = chk.ok ? await chk.json() : [];
-        let saveRes;
-        if (chkRows.length) {
-          saveRes = await fetch(`${SUPABASE_URL}/rest/v1/store_settings?key=eq.employee_accounts`, {
-            method: 'PATCH',
-            headers: { ...headers, 'Content-Type': 'application/json' },
-            body: JSON.stringify({ key: 'employee_accounts', value: employeeAccountsMap })
-          });
-        } else {
-          saveRes = await fetch(`${SUPABASE_URL}/rest/v1/store_settings`, {
-            method: 'POST',
-            headers: { ...headers, 'Content-Type': 'application/json' },
-            body: JSON.stringify({ key: 'employee_accounts', value: employeeAccountsMap })
-          });
-        }
+        const reqHeaders = getHeaders({ 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=representation' });
+        const saveRes = await fetch(`${SUPABASE_URL}/rest/v1/store_settings?on_conflict=key`, {
+          method: 'POST',
+          headers: reqHeaders,
+          body: JSON.stringify({ key: 'employee_accounts', value: employeeAccountsMap })
+        });
         if (!saveRes.ok) {
+          const errTxt = await saveRes.text().catch(() => '');
           if (saveRes.status === 401 || saveRes.status === 403) {
-            alert('تنبيه: لم يتم حفظ الرقم السري في قاعدة البيانات لأن جلسة المالك غير موثقة أو انتهت. سجل دخول بحساب المالك ثم اضغط حفظ مرة أخرى.');
+            alert('تنبيه: لم يتم حفظ حساب الموظف في قاعدة البيانات لأن جلسة المالك غير موثقة أو انتهت. سجل دخول بحساب المالك ثم اضغط حفظ مرة أخرى.');
           }
-          return false;
+          return { ok: false, status: saveRes.status, message: errTxt };
         }
-        return true;
+        return { ok: true };
       } catch (e) {
-        return false;
+        return { ok: false, status: 0, message: e?.message || 'network error' };
       }
     }
 
     async function saveEmployeePermissionsMap() {
       try { localStorage.setItem(EMP_PERMS_LS_KEY, JSON.stringify(employeePermissionsMap)); } catch (e) {}
       try {
-        const chk = await fetch(`${SUPABASE_URL}/rest/v1/store_settings?key=eq.employee_permissions&select=id`, { headers });
-        const chkRows = chk.ok ? await chk.json() : [];
-        if (chkRows.length) {
-          await fetch(`${SUPABASE_URL}/rest/v1/store_settings?key=eq.employee_permissions`, {
-            method: 'PATCH',
-            headers: { ...headers, 'Content-Type': 'application/json' },
-            body: JSON.stringify({ key: 'employee_permissions', value: employeePermissionsMap })
-          });
-        } else {
-          await fetch(`${SUPABASE_URL}/rest/v1/store_settings`, {
-            method: 'POST',
-            headers: { ...headers, 'Content-Type': 'application/json' },
-            body: JSON.stringify({ key: 'employee_permissions', value: employeePermissionsMap })
-          });
+        const reqHeaders = getHeaders({ 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=representation' });
+        const saveRes = await fetch(`${SUPABASE_URL}/rest/v1/store_settings?on_conflict=key`, {
+          method: 'POST',
+          headers: reqHeaders,
+          body: JSON.stringify({ key: 'employee_permissions', value: employeePermissionsMap })
+        });
+        if (!saveRes.ok) {
+          const errTxt = await saveRes.text().catch(() => '');
+          return { ok: false, status: saveRes.status, message: errTxt };
         }
-      } catch (e) {}
+        return { ok: true };
+      } catch (e) {
+        return { ok: false, status: 0, message: e?.message || 'network error' };
+      }
     }
 
     function syncStaffPreviewSelector() {
@@ -1058,7 +1041,6 @@
     function renderTab() {
       applyDesktopPermissions();
       const container = document.getElementById('admin-tab-content');
-      try {
       if (isStaffPreview && !canAccessTab(activeTab)) {
         container.innerHTML = `
           <section class="rounded-3xl border border-red-500/30 bg-red-500/10 p-8 text-center space-y-2">
@@ -1874,14 +1856,12 @@
         container.innerHTML = `
           <section class="rounded-3xl border border-light-outline dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container p-6 space-y-4">
             <h2 class="font-headline font-extrabold text-lg">الفروع (${visibleBranches.length})</h2>
-            ${isOwnerAccount() ? `
             <form id="add-branch-form" class="space-y-3">
               <input id="br-name" type="text" required placeholder="اسم الفرع" class="w-full h-11 px-4 rounded-xl bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-sm">
               <input id="br-addr" type="text" required placeholder="العنوان" class="w-full h-11 px-4 rounded-xl bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-sm">
               <input id="br-phone" type="text" required placeholder="رقم الهاتف" class="w-full h-11 px-4 rounded-xl bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-sm">
               <button type="submit" class="w-full h-11 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-headline font-extrabold text-xs">حفظ الفرع</button>
             </form>
-            ` : ''}
             <div class="space-y-2 pt-2">
               ${visibleBranches.map(b => `
                 <div class="p-4 rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline flex items-center justify-between gap-3">
@@ -1890,15 +1870,14 @@
                     <div class="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">${b.address || '—'}</div>
                     <div class="text-xs font-headline font-bold text-light-primary dark:text-dark-primary tabular-nums">${b.phone || '—'}</div>
                   </div>
-                  ${isOwnerAccount() ? `<button onclick="deleteBranch('${b.id}')" type="button" class="h-8 px-4 rounded-full border border-dark-discount/40 text-dark-discount text-xs font-headline font-bold">حذف</button>` : ''}
+                  <button onclick="deleteBranch('${b.id}')" type="button" class="h-8 px-4 rounded-full border border-dark-discount/40 text-dark-discount text-xs font-headline font-bold">حذف</button>
                 </div>
               `).join('') || '<div class="py-6 text-center text-xs">لا توجد فروع</div>'}
             </div>
           </section>
         `;
-        document.getElementById('add-branch-form')?.addEventListener('submit', async (e) => {
+        document.getElementById('add-branch-form').addEventListener('submit', async (e) => {
           e.preventDefault();
-          if (!isOwnerAccount()) return;
           const name = document.getElementById('br-name').value.trim();
           const address = document.getElementById('br-addr').value.trim();
           const phone = document.getElementById('br-phone').value.trim();
@@ -2423,37 +2402,70 @@
           if (stEl) stEl.textContent = 'جاري الحفظ...';
           try {
             let targetId = editId;
+            const reqHeaders = getHeaders({ 'Content-Type': 'application/json', Prefer: 'return=representation' });
             if (editId) {
-              await fetch(`${SUPABASE_URL}/rest/v1/employees?id=eq.${encodeURIComponent(editId)}`, {
+              const res = await fetch(`${SUPABASE_URL}/rest/v1/employees?id=eq.${encodeURIComponent(editId)}`, {
                 method: 'PATCH',
-                headers: { ...headers, 'Content-Type': 'application/json' },
+                headers: reqHeaders,
                 body: JSON.stringify({ name, role, email, phone, is_active })
               });
+              if (!res.ok) {
+                const errTxt = await res.text().catch(() => '');
+                if (stEl) stEl.textContent = (res.status === 401 || res.status === 403)
+                  ? 'فشل التعديل: تأكد من تسجيل دخول المالك في Supabase'
+                  : `فشل تعديل بيانات الموظف (${res.status}): ${errTxt.slice(0, 100)}`;
+                return;
+              }
               addLog('تعديل صلاحيات موظف', name, 'موظف');
             } else {
               const res = await fetch(`${SUPABASE_URL}/rest/v1/employees`, {
                 method: 'POST',
-                headers: { ...headers, 'Content-Type': 'application/json', Prefer: 'return=representation' },
+                headers: reqHeaders,
                 body: JSON.stringify({ name, role, email, phone, is_active })
               });
-              const created = res.ok ? await res.json() : [];
-              if (Array.isArray(created) && created[0]?.id) targetId = String(created[0].id);
+              if (!res.ok) {
+                const errTxt = await res.text().catch(() => '');
+                if (stEl) stEl.textContent = (res.status === 401 || res.status === 403)
+                  ? 'فشل إضافة الموظف: تأكد من تسجيل دخول المالك في Supabase'
+                  : `فشل إضافة الموظف (${res.status}): ${errTxt.slice(0, 100)}`;
+                return;
+              }
+              const created = await res.json().catch(() => []);
+              if (Array.isArray(created) && created[0]?.id) {
+                targetId = String(created[0].id);
+              } else {
+                const q = email ? `email=eq.${encodeURIComponent(email)}` : `name=eq.${encodeURIComponent(name)}`;
+                const lookup = await fetch(`${SUPABASE_URL}/rest/v1/employees?${q}&order=created_at.desc&limit=1&select=id`, { headers: getHeaders() });
+                const rows = lookup.ok ? await lookup.json().catch(() => []) : [];
+                if (Array.isArray(rows) && rows[0]?.id) targetId = String(rows[0].id);
+              }
               addLog('إضافة موظف', name, 'موظف');
             }
-            if (targetId) {
-              employeePermissionsMap[String(targetId)] = permsObj;
-              employeeAccountsMap[String(targetId)] = {
-                enabled: accountEnabled,
-                secretCode: secretCode,
-                email: email || ''
-              };
-              await saveEmployeePermissionsMap();
-              const accSaved = await saveEmployeeAccountsMap();
-              if (stEl) stEl.textContent = accSaved ? 'تم حفظ الموظف والرقم السري في Supabase بنجاح' : 'فشل الحفظ في Supabase — تأكد من تسجيل دخول المالك';
+            if (!targetId) {
+              if (stEl) stEl.textContent = 'تمت إضافة الموظف لكن تعذر الحصول على معرفه لحفظ الصلاحيات';
+              return;
             }
-            await loadAdminData();
+            employeePermissionsMap[String(targetId)] = permsObj;
+            employeeAccountsMap[String(targetId)] = {
+              enabled: accountEnabled,
+              secretCode: secretCode,
+              email: email || ''
+            };
+            const [permsSaved, accSaved] = await Promise.all([
+              saveEmployeePermissionsMap(),
+              saveEmployeeAccountsMap()
+            ]);
+            if (permsSaved?.ok && accSaved?.ok) {
+              if (stEl) stEl.textContent = 'تم حفظ الموظف والصلاحيات في Supabase بنجاح';
+              await loadAdminData();
+            } else {
+              const failStatus = (!permsSaved?.ok ? permsSaved?.status : accSaved?.status) || '';
+              if (stEl) stEl.textContent = (failStatus === 401 || failStatus === 403)
+                ? 'تم حفظ الموظف لكن فشل حفظ الصلاحيات في Supabase — تأكد من تسجيل دخول المالك'
+                : 'تم حفظ الموظف لكن تعذر حفظ الصلاحيات في Supabase';
+            }
           } catch (err) {
-            if (stEl) stEl.textContent = 'تعذر الحفظ';
+            if (stEl) stEl.textContent = 'تعذر الحفظ: ' + (err?.message || 'خطأ في الاتصال');
           }
         });
 
@@ -3167,9 +3179,7 @@
           loadAdminData();
         });
       }
-      } finally {
-        enforceOwnerOnlyReadOnly(container);
-      }
+      enforceOwnerOnlyReadOnly(container);
     }
 
     function enforceOwnerOnlyReadOnly(container) {
