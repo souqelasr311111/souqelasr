@@ -453,18 +453,9 @@
   <script>
     const SUPABASE_URL = 'https://odpbixpyaupnsaoftvme.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_r3iulM9iFjGinUTnV6OFCw_e-ECVISz';
-    function getAuthToken() {
-      try { return localStorage.getItem('souq_sb_access_token') || ''; } catch (e) { return ''; }
-    }
-    function getHeaders(extra) {
-      const h = { apikey: SUPABASE_KEY };
-      const tok = getAuthToken();
-      if (tok && tok.split('.').length === 3) {
-        h.Authorization = 'Bearer ' + tok;
-      }
-      return extra ? Object.assign(h, extra) : h;
-    }
-    const headers = getHeaders();
+    let _authTok = '';
+    try { _authTok = localStorage.getItem('souq_sb_access_token') || ''; } catch (e) {}
+    const headers = { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + (_authTok || SUPABASE_KEY) };
 
     let cachedProds = [];
     let cachedBrands = [];
@@ -895,42 +886,53 @@
     async function saveEmployeeAccountsMap() {
       try { localStorage.setItem(EMP_ACCOUNTS_LS_KEY, JSON.stringify(employeeAccountsMap)); } catch (e) {}
       try {
-        const reqHeaders = getHeaders({ 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=representation' });
-        const saveRes = await fetch(`${SUPABASE_URL}/rest/v1/store_settings?on_conflict=key`, {
-          method: 'POST',
-          headers: reqHeaders,
-          body: JSON.stringify({ key: 'employee_accounts', value: employeeAccountsMap })
-        });
-        if (!saveRes.ok) {
-          const errTxt = await saveRes.text().catch(() => '');
-          if (saveRes.status === 401 || saveRes.status === 403) {
-            alert('تنبيه: لم يتم حفظ حساب الموظف في قاعدة البيانات لأن جلسة المالك غير موثقة أو انتهت. سجل دخول بحساب المالك ثم اضغط حفظ مرة أخرى.');
-          }
-          return { ok: false, status: saveRes.status, message: errTxt };
+        const chk = await fetch(`${SUPABASE_URL}/rest/v1/store_settings?key=eq.employee_accounts&select=id`, { headers });
+        const chkRows = chk.ok ? await chk.json() : [];
+        let saveRes;
+        if (chkRows.length) {
+          saveRes = await fetch(`${SUPABASE_URL}/rest/v1/store_settings?key=eq.employee_accounts`, {
+            method: 'PATCH',
+            headers: { ...headers, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ key: 'employee_accounts', value: employeeAccountsMap })
+          });
+        } else {
+          saveRes = await fetch(`${SUPABASE_URL}/rest/v1/store_settings`, {
+            method: 'POST',
+            headers: { ...headers, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ key: 'employee_accounts', value: employeeAccountsMap })
+          });
         }
-        return { ok: true };
+        if (!saveRes.ok) {
+          if (saveRes.status === 401 || saveRes.status === 403) {
+            alert('تنبيه: لم يتم حفظ الرقم السري في قاعدة البيانات لأن جلسة المالك غير موثقة أو انتهت. سجل دخول بحساب المالك ثم اضغط حفظ مرة أخرى.');
+          }
+          return false;
+        }
+        return true;
       } catch (e) {
-        return { ok: false, status: 0, message: e?.message || 'network error' };
+        return false;
       }
     }
 
     async function saveEmployeePermissionsMap() {
       try { localStorage.setItem(EMP_PERMS_LS_KEY, JSON.stringify(employeePermissionsMap)); } catch (e) {}
       try {
-        const reqHeaders = getHeaders({ 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=representation' });
-        const saveRes = await fetch(`${SUPABASE_URL}/rest/v1/store_settings?on_conflict=key`, {
-          method: 'POST',
-          headers: reqHeaders,
-          body: JSON.stringify({ key: 'employee_permissions', value: employeePermissionsMap })
-        });
-        if (!saveRes.ok) {
-          const errTxt = await saveRes.text().catch(() => '');
-          return { ok: false, status: saveRes.status, message: errTxt };
+        const chk = await fetch(`${SUPABASE_URL}/rest/v1/store_settings?key=eq.employee_permissions&select=id`, { headers });
+        const chkRows = chk.ok ? await chk.json() : [];
+        if (chkRows.length) {
+          await fetch(`${SUPABASE_URL}/rest/v1/store_settings?key=eq.employee_permissions`, {
+            method: 'PATCH',
+            headers: { ...headers, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ key: 'employee_permissions', value: employeePermissionsMap })
+          });
+        } else {
+          await fetch(`${SUPABASE_URL}/rest/v1/store_settings`, {
+            method: 'POST',
+            headers: { ...headers, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ key: 'employee_permissions', value: employeePermissionsMap })
+          });
         }
-        return { ok: true };
-      } catch (e) {
-        return { ok: false, status: 0, message: e?.message || 'network error' };
-      }
+      } catch (e) {}
     }
 
     function syncStaffPreviewSelector() {
@@ -2402,70 +2404,37 @@
           if (stEl) stEl.textContent = 'جاري الحفظ...';
           try {
             let targetId = editId;
-            const reqHeaders = getHeaders({ 'Content-Type': 'application/json', Prefer: 'return=representation' });
             if (editId) {
-              const res = await fetch(`${SUPABASE_URL}/rest/v1/employees?id=eq.${encodeURIComponent(editId)}`, {
+              await fetch(`${SUPABASE_URL}/rest/v1/employees?id=eq.${encodeURIComponent(editId)}`, {
                 method: 'PATCH',
-                headers: reqHeaders,
+                headers: { ...headers, 'Content-Type': 'application/json' },
                 body: JSON.stringify({ name, role, email, phone, is_active })
               });
-              if (!res.ok) {
-                const errTxt = await res.text().catch(() => '');
-                if (stEl) stEl.textContent = (res.status === 401 || res.status === 403)
-                  ? 'فشل التعديل: تأكد من تسجيل دخول المالك في Supabase'
-                  : `فشل تعديل بيانات الموظف (${res.status}): ${errTxt.slice(0, 100)}`;
-                return;
-              }
               addLog('تعديل صلاحيات موظف', name, 'موظف');
             } else {
               const res = await fetch(`${SUPABASE_URL}/rest/v1/employees`, {
                 method: 'POST',
-                headers: reqHeaders,
+                headers: { ...headers, 'Content-Type': 'application/json', Prefer: 'return=representation' },
                 body: JSON.stringify({ name, role, email, phone, is_active })
               });
-              if (!res.ok) {
-                const errTxt = await res.text().catch(() => '');
-                if (stEl) stEl.textContent = (res.status === 401 || res.status === 403)
-                  ? 'فشل إضافة الموظف: تأكد من تسجيل دخول المالك في Supabase'
-                  : `فشل إضافة الموظف (${res.status}): ${errTxt.slice(0, 100)}`;
-                return;
-              }
-              const created = await res.json().catch(() => []);
-              if (Array.isArray(created) && created[0]?.id) {
-                targetId = String(created[0].id);
-              } else {
-                const q = email ? `email=eq.${encodeURIComponent(email)}` : `name=eq.${encodeURIComponent(name)}`;
-                const lookup = await fetch(`${SUPABASE_URL}/rest/v1/employees?${q}&order=created_at.desc&limit=1&select=id`, { headers: getHeaders() });
-                const rows = lookup.ok ? await lookup.json().catch(() => []) : [];
-                if (Array.isArray(rows) && rows[0]?.id) targetId = String(rows[0].id);
-              }
+              const created = res.ok ? await res.json() : [];
+              if (Array.isArray(created) && created[0]?.id) targetId = String(created[0].id);
               addLog('إضافة موظف', name, 'موظف');
             }
-            if (!targetId) {
-              if (stEl) stEl.textContent = 'تمت إضافة الموظف لكن تعذر الحصول على معرفه لحفظ الصلاحيات';
-              return;
+            if (targetId) {
+              employeePermissionsMap[String(targetId)] = permsObj;
+              employeeAccountsMap[String(targetId)] = {
+                enabled: accountEnabled,
+                secretCode: secretCode,
+                email: email || ''
+              };
+              await saveEmployeePermissionsMap();
+              const accSaved = await saveEmployeeAccountsMap();
+              if (stEl) stEl.textContent = accSaved ? 'تم حفظ الموظف والرقم السري في Supabase بنجاح' : 'فشل الحفظ في Supabase — تأكد من تسجيل دخول المالك';
             }
-            employeePermissionsMap[String(targetId)] = permsObj;
-            employeeAccountsMap[String(targetId)] = {
-              enabled: accountEnabled,
-              secretCode: secretCode,
-              email: email || ''
-            };
-            const [permsSaved, accSaved] = await Promise.all([
-              saveEmployeePermissionsMap(),
-              saveEmployeeAccountsMap()
-            ]);
-            if (permsSaved?.ok && accSaved?.ok) {
-              if (stEl) stEl.textContent = 'تم حفظ الموظف والصلاحيات في Supabase بنجاح';
-              await loadAdminData();
-            } else {
-              const failStatus = (!permsSaved?.ok ? permsSaved?.status : accSaved?.status) || '';
-              if (stEl) stEl.textContent = (failStatus === 401 || failStatus === 403)
-                ? 'تم حفظ الموظف لكن فشل حفظ الصلاحيات في Supabase — تأكد من تسجيل دخول المالك'
-                : 'تم حفظ الموظف لكن تعذر حفظ الصلاحيات في Supabase';
-            }
+            await loadAdminData();
           } catch (err) {
-            if (stEl) stEl.textContent = 'تعذر الحفظ: ' + (err?.message || 'خطأ في الاتصال');
+            if (stEl) stEl.textContent = 'تعذر الحفظ';
           }
         });
 
@@ -2510,18 +2479,11 @@
           btn.addEventListener('click', async () => {
             const id = btn.getAttribute('data-emp-toggle');
             const cur = btn.getAttribute('data-active') === '1';
-            const stEl = document.getElementById('emp-form-status');
-            const res = await fetch(`${SUPABASE_URL}/rest/v1/employees?id=eq.${encodeURIComponent(id)}`, {
+            await fetch(`${SUPABASE_URL}/rest/v1/employees?id=eq.${encodeURIComponent(id)}`, {
               method: 'PATCH',
-              headers: getHeaders({ 'Content-Type': 'application/json' }),
+              headers: { ...headers, 'Content-Type': 'application/json' },
               body: JSON.stringify({ is_active: !cur })
             });
-            if (!res.ok) {
-              if (stEl) stEl.textContent = (res.status === 401 || res.status === 403)
-                ? 'تعذر تغيير الحالة: تأكد من تسجيل دخول المالك في Supabase'
-                : `تعذر تغيير حالة الموظف (${res.status})`;
-              return;
-            }
             await loadAdminData();
           });
         });
@@ -2529,20 +2491,12 @@
         container.querySelectorAll('[data-emp-del]').forEach(btn => {
           btn.addEventListener('click', async () => {
             const id = btn.getAttribute('data-emp-del');
-            const stEl = document.getElementById('emp-form-status');
-            const res = await fetch(`${SUPABASE_URL}/rest/v1/employees?id=eq.${encodeURIComponent(id)}`, {
+            await fetch(`${SUPABASE_URL}/rest/v1/employees?id=eq.${encodeURIComponent(id)}`, {
               method: 'DELETE',
-              headers: getHeaders()
+              headers
             });
-            if (!res.ok) {
-              if (stEl) stEl.textContent = (res.status === 401 || res.status === 403)
-                ? 'تعذر حذف الموظف: تأكد من تسجيل دخول المالك في Supabase'
-                : `تعذر حذف الموظف (${res.status})`;
-              return;
-            }
             delete employeePermissionsMap[String(id)];
-            delete employeeAccountsMap[String(id)];
-            await Promise.all([saveEmployeePermissionsMap(), saveEmployeeAccountsMap()]);
+            await saveEmployeePermissionsMap();
             await loadAdminData();
           });
         });
@@ -3472,7 +3426,7 @@
 
     async function fetchAll(table, query = 'select=*') {
       const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}?${query}`, {
-        headers: getHeaders({ Range: '0-9999' })
+        headers: { ...headers, Range: '0-9999' }
       });
       return res.ok ? await res.json() : [];
     }

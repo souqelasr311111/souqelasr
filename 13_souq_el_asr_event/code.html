@@ -261,13 +261,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     function getLiveChatHref() {
       var p = (window.location && window.location.pathname) ? window.location.pathname : '';
-      if (p.indexOf('/screens/') !== -1) return '../09-support-chat/SupportChat.html?openChat=1';
-      return 'screens/support-page/SupportPage.html?openChat=1';
+      if (p.indexOf('/screens/') !== -1) return '../09_support_chat/code.html?openChat=1';
+      return '../09_support_chat/code.html?openChat=1';
     }
 
     function getDetailHref(id, itemType) {
       var p = (window.location && window.location.pathname) ? window.location.pathname : '';
-      var prefix = (p.indexOf('/screens/') !== -1) ? '../05-product-details/ProductDetails.html' : 'screens/05-product-details/ProductDetails.html';
+      var prefix = (p.indexOf('/screens/') !== -1) ? '../05_product_details/code.html' : '../05_product_details/code.html';
       return prefix + '?id=' + encodeURIComponent(id) + '&type=' + encodeURIComponent(itemType);
     }
 
@@ -504,7 +504,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     buildProductUrl: function (id, type) {
       var cleanId = id != null ? String(id).trim() : '';
       if (!cleanId) return '';
-      var rel = '../05-product-details/ProductDetails.html?id=' + encodeURIComponent(cleanId);
+      var rel = '../05_product_details/code.html?id=' + encodeURIComponent(cleanId);
       if (type) rel += '&type=' + encodeURIComponent(String(type).trim());
       try {
         return new URL(rel, window.location.href).href;

@@ -270,13 +270,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     function getLiveChatHref() {
       var p = (window.location && window.location.pathname) ? window.location.pathname : '';
-      if (p.indexOf('/screens/') !== -1) return '../09-support-chat/SupportChat.html?openChat=1';
-      return 'screens/support-page/SupportPage.html?openChat=1';
+      if (p.indexOf('/screens/') !== -1) return '../09_support_chat/code.html?openChat=1';
+      return '../09_support_chat/code.html?openChat=1';
     }
 
     function getDetailHref(id, itemType) {
       var p = (window.location && window.location.pathname) ? window.location.pathname : '';
-      var prefix = (p.indexOf('/screens/') !== -1) ? '../05-product-details/ProductDetails.html' : 'screens/05-product-details/ProductDetails.html';
+      var prefix = (p.indexOf('/screens/') !== -1) ? '../05_product_details/code.html' : '../05_product_details/code.html';
       return prefix + '?id=' + encodeURIComponent(id) + '&type=' + encodeURIComponent(itemType);
     }
 
@@ -513,7 +513,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     buildProductUrl: function (id, type) {
       var cleanId = id != null ? String(id).trim() : '';
       if (!cleanId) return '';
-      var rel = '../05-product-details/ProductDetails.html?id=' + encodeURIComponent(cleanId);
+      var rel = '../05_product_details/code.html?id=' + encodeURIComponent(cleanId);
       if (type) rel += '&type=' + encodeURIComponent(String(type).trim());
       try {
         return new URL(rel, window.location.href).href;
@@ -1450,12 +1450,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <main id="top" class="flex-1 w-full max-w-7xl mx-auto pl-4 pr-16 sm:pl-6 sm:pr-44 py-5 pb-24 flex flex-col gap-5 overflow-hidden">
       <!-- Screen Flow Navigation (2 / 13) -->
       <nav id="screen-flow-bar" aria-label="تنقل الشاشات" class="w-full rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline p-2.5 flex flex-wrap items-center justify-between gap-2">
-        <a href="../01-splash-screen/SplashScreen.html" class="min-h-[44px] px-3.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-md inline-flex items-center gap-1 shrink-0">
+        <a href="../01_splash_screen/code.html" class="min-h-[44px] px-3.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-md inline-flex items-center gap-1 shrink-0">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
           <span>رجوع</span>
         </a>
         <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">2 / 13 • الرئيسية والعروض</span>
-        <a href="../04-all-accessories-products/AllAccessoriesProducts.html" class="min-h-[44px] px-3.5 rounded-full bg-[#29B6F6] text-[#0B0B0F] font-label text-label-md font-bold inline-flex items-center gap-1 shrink-0"><span>التالي: الموبايلات والتابلت</span><span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span></a>
+        <a href="../04_phones_shop/code.html" class="min-h-[44px] px-3.5 rounded-full bg-[#29B6F6] text-[#0B0B0F] font-label text-label-md font-bold inline-flex items-center gap-1 shrink-0"><span>التالي: الموبايلات والتابلت</span><span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span></a>
       </nav>
 
       <!-- 2. Search Bar (Searches Model Name & Brand with Soft Gold Glow) -->
@@ -1533,22 +1533,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- 3. Categories: 4 Buttons in ONE Row (Each opens ProductsPage filtered to that category) -->
       <section aria-label="الأقسام" class="w-full">
         <div class="grid grid-cols-4 gap-1.5 sm:gap-3">
-          <a href="../04-all-accessories-products/AllAccessoriesProducts.html?cat=mobiles" class="min-h-[44px] px-1.5 py-2.5 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline hover:border-light-primary dark:hover:border-dark-primary flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-center shadow-sm transition-colors">
+          <a href="../04_phones_shop/code.html?cat=mobiles" class="min-h-[44px] px-1.5 py-2.5 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline hover:border-light-primary dark:hover:border-dark-primary flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-center shadow-sm transition-colors">
             <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">smartphone</span>
             <span class="font-label text-[12px] sm:text-label-md text-light-on-surface dark:text-dark-on-surface">موبايلات</span>
           </a>
 
-          <a href="../04-all-accessories-products/AllAccessoriesProducts.html?cat=tablets" class="min-h-[44px] px-1.5 py-2.5 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline hover:border-light-primary dark:hover:border-dark-primary flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-center shadow-sm transition-colors">
+          <a href="../04_phones_shop/code.html?cat=tablets" class="min-h-[44px] px-1.5 py-2.5 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline hover:border-light-primary dark:hover:border-dark-primary flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-center shadow-sm transition-colors">
             <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">tablet_mac</span>
             <span class="font-label text-[12px] sm:text-label-md text-light-on-surface dark:text-dark-on-surface">تابلت</span>
           </a>
 
-          <a href="../04-all-accessories-products/AllAccessoriesProducts.html?cat=laptops" class="min-h-[44px] px-1.5 py-2.5 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline hover:border-light-primary dark:hover:border-dark-primary flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-center shadow-sm transition-colors">
+          <a href="../04_phones_shop/code.html?cat=laptops" class="min-h-[44px] px-1.5 py-2.5 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline hover:border-light-primary dark:hover:border-dark-primary flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-center shadow-sm transition-colors">
             <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">laptop_mac</span>
             <span class="font-label text-[12px] sm:text-label-md text-light-on-surface dark:text-dark-on-surface">لابتوبات</span>
           </a>
 
-          <a href="../04b-accessories/Accessories.html" class="min-h-[44px] px-1.5 py-2.5 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline hover:border-light-primary dark:hover:border-dark-primary flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-center shadow-sm transition-colors">
+          <a href="../04b_accessories/code.html" class="min-h-[44px] px-1.5 py-2.5 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline hover:border-light-primary dark:hover:border-dark-primary flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-center shadow-sm transition-colors">
             <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">headphones</span>
             <span class="font-label text-[12px] sm:text-label-md text-light-on-surface dark:text-dark-on-surface">اكسسوارات</span>
           </a>
@@ -1567,7 +1567,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span id="home-loyalty-rules-text" class="font-body text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant">100 نقطة = 10 ج.م • حد أدنى 200 نقطة • صلاحية 90 يوم</span>
             </div>
           </div>
-          <a href="../11-coupons-lucky-wheel-checkout/CouponsLuckyWheelCheckout.html#loyalty-section" class="min-h-[38px] px-3 rounded-full bg-[#29B6F6]/15 border border-[#29B6F6]/50 text-[#0284C7] dark:text-[#29B6F6] font-label text-[12px] font-bold inline-flex items-center justify-center shrink-0">تفاصيل</a>
+          <a href="../11_coupons_lucky_wheel_checkout/code.html#loyalty-section" class="min-h-[38px] px-3 rounded-full bg-[#29B6F6]/15 border border-[#29B6F6]/50 text-[#0284C7] dark:text-[#29B6F6] font-label text-[12px] font-bold inline-flex items-center justify-center shrink-0">تفاصيل</a>
         </div>
 
         <div id="home-daily-login-card" class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline p-3 flex items-center justify-between gap-2.5 shadow-sm">
@@ -1591,7 +1591,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="material-symbols-outlined text-title-md text-light-primary dark:text-[#D4AF37]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
             <h2 class="font-headline font-bold text-headline-md text-light-on-surface dark:text-[#F5D67A]">مختارات الفخامة</h2>
           </div>
-          <a href="../04-all-accessories-products/AllAccessoriesProducts.html" class="font-label text-label-md text-light-primary dark:text-[#D4AF37]">عرض الكل</a>
+          <a href="../04_phones_shop/code.html" class="font-label text-label-md text-light-primary dark:text-[#D4AF37]">عرض الكل</a>
         </div>
         <div id="horizontal-featured-strip" class="flex gap-3 overflow-x-auto pb-2 snap-x snap-mandatory"></div>
       </section>
@@ -1631,15 +1631,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">casino</span>
           <span>عجلة الحظ</span>
         </button>
-        <a href="../10-my-orders/MyOrders.html" class="min-h-[44px] px-5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-md inline-flex items-center justify-center gap-1.5 shadow-sm">
+        <a href="../10_my_orders/code.html" class="min-h-[44px] px-5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-md inline-flex items-center justify-center gap-1.5 shadow-sm">
           <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">receipt_long</span>
           <span>طلباتي</span>
         </a>
-        <a href="../08-branches/Branches.html" class="min-h-[44px] px-5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-[#29B6F6]/40 text-[#0284C7] dark:text-[#29B6F6] font-label text-label-md font-bold inline-flex items-center justify-center gap-1.5 shadow-sm">
+        <a href="../08_branches/code.html" class="min-h-[44px] px-5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-[#29B6F6]/40 text-[#0284C7] dark:text-[#29B6F6] font-label text-label-md font-bold inline-flex items-center justify-center gap-1.5 shadow-sm">
           <span class="material-symbols-outlined text-title-md text-[#0284C7] dark:text-[#29B6F6]" aria-hidden="true">location_on</span>
           <span>فروعنا</span>
         </a>
-        <a href="../09-support-chat/SupportChat.html" class="min-h-[44px] px-5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-[#29B6F6]/40 text-[#0284C7] dark:text-[#29B6F6] font-label text-label-md font-bold inline-flex items-center justify-center gap-1.5 shadow-sm">
+        <a href="../09_support_chat/code.html" class="min-h-[44px] px-5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-[#29B6F6]/40 text-[#0284C7] dark:text-[#29B6F6] font-label text-label-md font-bold inline-flex items-center justify-center gap-1.5 shadow-sm">
           <span class="material-symbols-outlined text-title-md text-[#0284C7] dark:text-[#29B6F6]" aria-hidden="true">support_agent</span>
           <span>الدعم والتواصل</span>
         </a>
@@ -1849,7 +1849,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <p id="wheel-result" class="font-headline font-bold text-title-md text-light-primary dark:text-[#F5D67A]">قطعة = لفة واحدة • اللفة بتتجدد كل 24 ساعة</p>
 
         <button id="spin-wheel-btn" type="button" class="w-full min-h-[44px] rounded-full bg-[#D4AF37] text-[#0B0B0F] font-headline font-bold text-label-lg shadow-[0_4px_16px_rgba(212,175,55,0.35)]">لف العجلة</button>
-        <a id="use-prize-btn" href="../06-shopping-cart/ShoppingCart.html" class="hidden w-full min-h-[44px] rounded-full bg-light-surface-container dark:bg-[#0B0B0F] border border-[#D4AF37]/50 text-light-on-surface dark:text-[#F5D67A] font-label text-label-md items-center justify-center">استخدم الجايزة في الطلب الجاي</a>
+        <a id="use-prize-btn" href="../06_shopping_cart/code.html" class="hidden w-full min-h-[44px] rounded-full bg-light-surface-container dark:bg-[#0B0B0F] border border-[#D4AF37]/50 text-light-on-surface dark:text-[#F5D67A] font-label text-label-md items-center justify-center">استخدم الجايزة في الطلب الجاي</a>
       </div>
     </div>
 
@@ -2152,7 +2152,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         var hStrip = document.getElementById('horizontal-featured-strip');
         if (hStrip) {
           hStrip.innerHTML = list.slice(0, 10).map(function (p) {
-            var detailHref = '../05-product-details/ProductDetails.html?id=' + encodeURIComponent(p.id) + (p.type ? '&type=' + encodeURIComponent(p.type) : '');
+            var detailHref = '../05_product_details/code.html?id=' + encodeURIComponent(p.id) + (p.type ? '&type=' + encodeURIComponent(p.type) : '');
             var hasDisc = Number(p.oldPrice) > Number(p.price);
             var hBadges = window.souqSpecs ? window.souqSpecs.renderCardBadgesHtml(p.raw || p, p.type) : '';
             var hRating = window.souqRatings ? window.souqRatings.renderCardBadgeHtml(p.id, ratingsMap) : '';
@@ -2183,7 +2183,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         grid.innerHTML = slice.map(function (p) {
             var isFav = !!favorites[p.id];
-            var detailHref = '../05-product-details/ProductDetails.html?id=' + encodeURIComponent(p.id) + (p.type ? '&type=' + encodeURIComponent(p.type) : '');
+            var detailHref = '../05_product_details/code.html?id=' + encodeURIComponent(p.id) + (p.type ? '&type=' + encodeURIComponent(p.type) : '');
             var hasDisc = Number(p.oldPrice) > Number(p.price);
             var badgesHtml = window.souqSpecs ? window.souqSpecs.renderCardBadgesHtml(p.raw || p, p.type) : '';
             var ratingHtml = window.souqRatings ? window.souqRatings.renderCardBadgeHtml(p.id, ratingsMap) : '';
@@ -2986,7 +2986,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           if (discEl) discEl.textContent = 'خصم ' + Number(fs.discount_pct || 0) + '%';
           if (linkEl) {
             linkEl.href = fs.product_id
-              ? ('../05-product-details/ProductDetails.html?id=' + encodeURIComponent(fs.product_id))
+              ? ('../05_product_details/code.html?id=' + encodeURIComponent(fs.product_id))
               : '#best-offers';
           }
           banner.classList.remove('hidden');

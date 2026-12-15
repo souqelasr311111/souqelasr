@@ -492,55 +492,16 @@
         </div>
       `).join('');
 
-      function detectCmpCategory(item) {
-        const txt = `${item.category || ''} ${item.name || ''} ${item.specs || ''}`.toLowerCase();
-        if (/ساعة|ساعات|سمارت\s*واتش|smart\s*watch|smartwatch|watch|باند|\bband\b/.test(txt)) return 'watch';
-        if (item.isAccessory || /سماعة|earbud|airpod|شاحن|charger|كابل|cable|باور\s*بانك|power\s*bank|جراب|إكسسوار|اكسسوار/.test(txt)) return 'accessory';
-        return 'device';
-      }
-
-      const kindA = detectCmpCategory(a);
-      const kindB = detectCmpCategory(b);
-      const isWatchCmp = kindA === 'watch' || kindB === 'watch';
-      const isAccCmp = kindA === 'accessory' || kindB === 'accessory';
-
-      let rows = [
+      const rows = [
         ['الماركة', a.company || '—', b.company || '—'],
         ['السعر', Number(a.price || 0).toLocaleString('en-US') + ' ج.م', Number(b.price || 0).toLocaleString('en-US') + ' ج.م'],
-        ['الحالة', a.condition || '—', b.condition || '—']
+        ['الحالة', a.condition || '—', b.condition || '—'],
+        ['المعالج', a.processor || '—', b.processor || '—'],
+        ['الرامات / التخزين', `${a.ram || '—'} / ${a.storage || '—'}`, `${b.ram || '—'} / ${b.storage || '—'}`],
+        ['الشاشة', a.screen_size || '—', b.screen_size || '—'],
+        ['الكاميرا', a.camera || '—', b.camera || '—'],
+        ['البطارية', a.battery || '—', b.battery || '—']
       ];
-
-      if (isWatchCmp && kindA !== 'device' && kindB !== 'device') {
-        rows.push(
-          ['القسم', a.category || 'ساعات ذكية', b.category || 'ساعات ذكية'],
-          ['الشاشة', a.screen_size || '—', b.screen_size || '—'],
-          ['البطارية / التشغيل', a.battery || '—', b.battery || '—'],
-          ['الشحن', a.charging || '—', b.charging || '—'],
-          ['مقاومة الماء / الصدمات', a.shock_resistance || '—', b.shock_resistance || '—'],
-          ['المواصفات والمميزات', a.specs || a.processor || '—', b.specs || b.processor || '—'],
-          ['اللون', a.color || '—', b.color || '—']
-        );
-      } else if (isAccCmp && kindA !== 'device' && kindB !== 'device') {
-        rows.push(
-          ['القسم', a.category || 'إكسسوارات', b.category || 'إكسسوارات'],
-          ['المواصفات والمميزات', a.specs || a.processor || '—', b.specs || b.processor || '—'],
-          ['البطارية / السعة', a.battery || '—', b.battery || '—'],
-          ['الشحن / القدرة', a.charging || '—', b.charging || '—'],
-          ['اللون', a.color || '—', b.color || '—']
-        );
-      } else {
-        rows.push(
-          ['المعالج', a.processor || '—', b.processor || '—'],
-          ['الرامات / التخزين', (a.ram !== '—' || a.storage !== '—') ? `${a.ram || '—'} / ${a.storage || '—'}` : '—', (b.ram !== '—' || b.storage !== '—') ? `${b.ram || '—'} / ${b.storage || '—'}` : '—'],
-          ['الشاشة', a.screen_size || '—', b.screen_size || '—'],
-          ['الكاميرا', a.camera || '—', b.camera || '—'],
-          ['البطارية', a.battery || '—', b.battery || '—'],
-          ['مواصفات إضافية', a.specs || '—', b.specs || '—']
-        );
-      }
-
-      rows = rows.filter(r => (r[1] && r[1] !== '—') || (r[2] && r[2] !== '—'));
-
       document.getElementById('cmp-body').innerHTML = rows.map(r => `
         <tr>
           <td class="py-3.5 px-4 font-headline font-bold">${escHtml(r[0])}</td>
@@ -559,57 +520,37 @@
         const merged = [];
         if (pRes.ok) {
           const data = await pRes.json();
-          data.forEach(p => {
-            const sp = (p.specs && typeof p.specs === 'object') ? p.specs : {};
-            const spText = typeof p.specs === 'string' ? p.specs : (p.features || '');
-            merged.push({
-              id: String(p.id),
-              isAccessory: false,
-              category: p.category || '',
-              name: p.full_name || p.name || 'منتج',
-              company: p.company || p.brand || 'سوق العصر',
-              condition: p.condition || 'جديد',
-              price: Number(p.discount_price > 0 ? p.discount_price : (p.final_price || p.price || 0)),
-              image_url: resolveImageUrl(p.image_url || p.primary_image_url || ''),
-              ram: p.ram || sp.ram || '—',
-              storage: p.storage || sp.storage || '—',
-              processor: p.processor || sp.cpu || '—',
-              screen_size: p.screen_size || p.screen || sp.screen_size || sp.screen || '—',
-              camera: p.camera_main || p.camera || sp.camera_main || '—',
-              battery: p.battery || sp.battery || '—',
-              charging: p.charging || sp.charging || '—',
-              shock_resistance: p.shock_resistance || sp.shock_resistance || '—',
-              color: p.color || '—',
-              specs: spText || '—'
-            });
-          });
+          data.forEach(p => merged.push({
+            id: String(p.id),
+            name: p.full_name || p.name || 'منتج',
+            company: p.company || p.brand || 'سوق العصر',
+            condition: p.condition || 'جديد',
+            price: Number(p.discount_price > 0 ? p.discount_price : (p.final_price || p.price || 0)),
+            image_url: resolveImageUrl(p.image_url || p.primary_image_url || ''),
+            ram: p.ram || '—',
+            storage: p.storage || '—',
+            processor: p.processor || '—',
+            screen_size: p.screen_size || p.screen || '—',
+            camera: p.camera || '—',
+            battery: p.battery || '—'
+          }));
         }
         if (aRes.ok) {
           const acc = await aRes.json();
-          acc.forEach(a => {
-            const sp = (a.specs && typeof a.specs === 'object') ? a.specs : {};
-            const spText = typeof a.specs === 'string' ? a.specs : (a.features || '');
-            merged.push({
-              id: 'acc_' + a.id,
-              isAccessory: true,
-              category: a.category || 'إكسسوارات',
-              name: a.full_name || a.name || 'إكسسوار',
-              company: a.brand || 'إكسسوارات',
-              condition: a.condition || 'جديد',
-              price: Number(a.price || 0),
-              image_url: resolveImageUrl(a.image_url || ''),
-              ram: '—',
-              storage: '—',
-              processor: '—',
-              screen_size: a.screen_size || sp.screen_size || sp.screen || '—',
-              camera: '—',
-              battery: a.battery || sp.battery || '—',
-              charging: a.charging || sp.charging || '—',
-              shock_resistance: a.shock_resistance || sp.shock_resistance || '—',
-              color: a.color || '—',
-              specs: spText || 'إكسسوار أصلي'
-            });
-          });
+          acc.forEach(a => merged.push({
+            id: 'acc_' + a.id,
+            name: a.full_name || a.name || 'إكسسوار',
+            company: a.brand || 'إكسسوارات',
+            condition: 'جديد',
+            price: Number(a.price || 0),
+            image_url: resolveImageUrl(a.image_url || ''),
+            ram: '—',
+            storage: '—',
+            processor: a.specs || 'إكسسوار أصلي',
+            screen_size: '—',
+            camera: '—',
+            battery: '—'
+          }));
         }
         items = merged;
       } catch (e) {}
