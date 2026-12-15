@@ -2510,11 +2510,18 @@
           btn.addEventListener('click', async () => {
             const id = btn.getAttribute('data-emp-toggle');
             const cur = btn.getAttribute('data-active') === '1';
-            await fetch(`${SUPABASE_URL}/rest/v1/employees?id=eq.${encodeURIComponent(id)}`, {
+            const stEl = document.getElementById('emp-form-status');
+            const res = await fetch(`${SUPABASE_URL}/rest/v1/employees?id=eq.${encodeURIComponent(id)}`, {
               method: 'PATCH',
-              headers: { ...headers, 'Content-Type': 'application/json' },
+              headers: getHeaders({ 'Content-Type': 'application/json' }),
               body: JSON.stringify({ is_active: !cur })
             });
+            if (!res.ok) {
+              if (stEl) stEl.textContent = (res.status === 401 || res.status === 403)
+                ? 'تعذر تغيير الحالة: تأكد من تسجيل دخول المالك في Supabase'
+                : `تعذر تغيير حالة الموظف (${res.status})`;
+              return;
+            }
             await loadAdminData();
           });
         });
@@ -2522,12 +2529,20 @@
         container.querySelectorAll('[data-emp-del]').forEach(btn => {
           btn.addEventListener('click', async () => {
             const id = btn.getAttribute('data-emp-del');
-            await fetch(`${SUPABASE_URL}/rest/v1/employees?id=eq.${encodeURIComponent(id)}`, {
+            const stEl = document.getElementById('emp-form-status');
+            const res = await fetch(`${SUPABASE_URL}/rest/v1/employees?id=eq.${encodeURIComponent(id)}`, {
               method: 'DELETE',
-              headers
+              headers: getHeaders()
             });
+            if (!res.ok) {
+              if (stEl) stEl.textContent = (res.status === 401 || res.status === 403)
+                ? 'تعذر حذف الموظف: تأكد من تسجيل دخول المالك في Supabase'
+                : `تعذر حذف الموظف (${res.status})`;
+              return;
+            }
             delete employeePermissionsMap[String(id)];
-            await saveEmployeePermissionsMap();
+            delete employeeAccountsMap[String(id)];
+            await Promise.all([saveEmployeePermissionsMap(), saveEmployeeAccountsMap()]);
             await loadAdminData();
           });
         });
@@ -3457,7 +3472,7 @@
 
     async function fetchAll(table, query = 'select=*') {
       const res = await fetch(`${SUPABASE_URL}/rest/v1/${table}?${query}`, {
-        headers: { ...headers, Range: '0-9999' }
+        headers: getHeaders({ Range: '0-9999' })
       });
       return res.ok ? await res.json() : [];
     }
