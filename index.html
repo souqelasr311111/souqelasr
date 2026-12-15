@@ -1,10 +1,19 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>سوق العصر — مع سوق العصر انت دايما مميز</title>
-  <style>
+  <script>
+    (function () {
+      var isMobile =
+        /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
+        window.innerWidth < 900;
+      var target = isMobile
+        ? "03_home_friday_offers/code.html"
+        : "16_web_storefront_desktop/code.html";
+      window.location.replace(target);
+    })();
+  </script>
+  <style data-stitch-css-vh="6a4bcf39bb5f0e36===
     body {
       margin: 0;
       min-height: 100vh;
@@ -13,15 +22,96 @@
       align-items: center;
       justify-content: center;
       font-family: system-ui, -apple-system, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
+      background: #0B0B0F;
+      color: #F8FAFC;
       text-align: center;
       padding: 24px;
     }
+    h1 {
+      color: #D4AF37;
+      margin: 0 0 8px;
+      font-size: 24px;
+    }
+    p {
+      margin: 0 0 20px;
+      color: #A8A8B3;
+      font-size: 14px;
+    }
     .links {
-      margin-top: 16px;
       display: flex;
-      gap: 16px;
+      gap: 12px;
       flex-wrap: wrap;
       justify-content: center;
     }
+    a {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      background: #D4AF37;
+      color: #0B0B0F;
+    }
+    a.secondary {
+      background: #16161D;
+      color: #F8FAFC;
+      border: 1px solid #2A2A35;
+    }
+  ">
+    body {
+      margin: 0;
+      min-height: 884px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0B0B0F;
+      color: #F8FAFC;
+      text-align: center;
+      padding: 24px;
+    }
+    h1 {
+      color: #D4AF37;
+      margin: 0 0 8px;
+      font-size: 24px;
+    }
+    p {
+      margin: 0 0 20px;
+      color: #A8A8B3;
+      font-size: 14px;
+    }
+    .links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    a {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      background: #D4AF37;
+      color: #0B0B0F;
+    }
+    a.secondary {
+      background: #16161D;
+      color: #F8FAFC;
+      border: 1px solid #2A2A35;
+    }
+  </style>
+</head>
+<body>
+  <h1>سوق العصر</h1>
+  <p>جاري تحويلك للمتجر...</p>
+  <div class="links">
+    <a href="03_home_friday_offers/code.html">نسخة الموبايل والتطبيق</a>
+    <a class="secondary" href="16_web_storefront_desktop/code.html">نسخة الكمبيوتر</a>
+  </div>
+
+
+</body></html>
