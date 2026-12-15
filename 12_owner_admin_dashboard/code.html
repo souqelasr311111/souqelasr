@@ -1442,7 +1442,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </button>
             <button type="button" data-tab="staff" class="tab-btn min-h-[44px] px-3 rounded-DEFAULT bg-light-surface-container-lowest dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-md flex items-center gap-2 text-right">
               <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">manage_accounts</span>
-              <span>صلاحيات المالك</span>
+              <span>الموظفين والصلاحيات</span>
             </button>
             <div class="col-span-2 sm:col-span-4 lg:col-span-1 border-t border-light-outline dark:border-dark-outline my-1"></div>
             <button type="button" data-tab="hidden-items" class="tab-btn min-h-[44px] px-3 rounded-DEFAULT bg-light-surface-container-lowest dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-md flex items-center gap-2 text-right">
@@ -5280,6 +5280,50 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           showStaffStatus('تم الحفظ محلياً، تعذر الاتصال بـ Supabase.');
         }
       }
+      async function loadAdminStaffFromSupabase() {
+        try {
+          var cl = window.getSouqSupabase ? window.getSouqSupabase() : window.supabaseClient;
+          if (!cl) return;
+          var empRes = await cl.from('employees').select('*').order('created_at', { ascending: false });
+          var setRes = await cl.from('store_settings').select('key,value').in('key', ['employee_accounts', 'employee_permissions']);
+          var accounts = {};
+          var permsMap = {};
+          if (setRes && Array.isArray(setRes.data)) {
+            setRes.data.forEach(function (row) {
+              var val = row && row.value;
+              if (typeof val === 'string') {
+                try { val = JSON.parse(val); } catch (e) {}
+              }
+              if (row.key === 'employee_accounts' && val && typeof val === 'object') accounts = val;
+              if (row.key === 'employee_permissions' && val && typeof val === 'object') permsMap = val;
+            });
+            try { localStorage.setItem('souq_elasr_emp_accounts_v1', JSON.stringify(accounts)); } catch (e) {}
+            try { localStorage.setItem('souq_elasr_emp_perms_v1', JSON.stringify(permsMap)); } catch (e) {}
+          }
+          if (empRes && !empRes.error && Array.isArray(empRes.data)) {
+            staff = empRes.data.map(function (row) {
+              var sid = String(row.id);
+              var acc = accounts[sid] || {};
+              var perms = permsMap[sid] || {};
+              return {
+                id: sid,
+                name: row.name || '',
+                role: row.role || 'موظف',
+                branch: row.branch || 'الفرع الرئيسي',
+                email: row.email || acc.email || '',
+                phone: row.phone || '',
+                active: row.is_active !== false,
+                permissions: perms,
+                accountEnabled: Boolean(acc.enabled),
+                secretCode: acc.secretCode || ''
+              };
+            });
+            saveStaff();
+            renderAdminStaff();
+          }
+        } catch (e) {}
+      }
+      window.loadAdminStaffFromSupabase = loadAdminStaffFromSupabase;
       function renderAdminStaff() {
         syncRoleSelector();
         document.getElementById('admin-staff-list').innerHTML = staff.map(function (s, i) {
@@ -6928,6 +6972,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       fetchAdminCoupons();
       renderAdminBranches();
       renderAdminStaff();
+      loadAdminStaffFromSupabase();
       renderAnalytics();
       renderActivityLog();
       renderBackupList();
@@ -7082,6 +7127,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 try {
                   if (tbl === 'products' && typeof loadAdminProductsFromSupabase === 'function') loadAdminProductsFromSupabase();
                   if (tbl === 'branches' && typeof loadAdminBranchesFromSupabase === 'function') loadAdminBranchesFromSupabase();
+                  if (tbl === 'employees' && typeof loadAdminStaffFromSupabase === 'function') loadAdminStaffFromSupabase();
                   if (tbl === 'brands' && typeof loadBrandsFromSupabase === 'function') loadBrandsFromSupabase();
                   if (typeof loadSupabaseCatalog === 'function') loadSupabaseCatalog();
                   if (tbl === 'store_settings' || tbl === 'coupons' || tbl === 'wheel_prizes' || tbl === 'orders') {
