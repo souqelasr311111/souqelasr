@@ -293,13 +293,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     function getLiveChatHref() {
       var p = (window.location && window.location.pathname) ? window.location.pathname : '';
-      if (p.indexOf('/screens/') !== -1) return '../09-support-chat/SupportChat.html?openChat=1';
-      return 'screens/support-page/SupportPage.html?openChat=1';
+      if (p.indexOf('/screens/') !== -1) return '../09_support_chat/code.html?openChat=1';
+      return '../09_support_chat/code.html?openChat=1';
     }
 
     function getDetailHref(id, itemType) {
       var p = (window.location && window.location.pathname) ? window.location.pathname : '';
-      var prefix = (p.indexOf('/screens/') !== -1) ? '../05-product-details/ProductDetails.html' : 'screens/05-product-details/ProductDetails.html';
+      var prefix = (p.indexOf('/screens/') !== -1) ? '../05_product_details/code.html' : '../05_product_details/code.html';
       return prefix + '?id=' + encodeURIComponent(id) + '&type=' + encodeURIComponent(itemType);
     }
 
@@ -536,7 +536,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     buildProductUrl: function (id, type) {
       var cleanId = id != null ? String(id).trim() : '';
       if (!cleanId) return '';
-      var rel = '../05-product-details/ProductDetails.html?id=' + encodeURIComponent(cleanId);
+      var rel = '../05_product_details/code.html?id=' + encodeURIComponent(cleanId);
       if (type) rel += '&type=' + encodeURIComponent(String(type).trim());
       try {
         return new URL(rel, window.location.href).href;
@@ -1354,12 +1354,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col gap-5 overflow-hidden">
       <!-- Screen Flow Navigation (13 / 13) -->
       <nav id="screen-flow-bar" aria-label="تنقل الشاشات" class="w-full rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline p-2.5 flex flex-wrap items-center justify-between gap-2">
-        <a href="../11-coupons-lucky-wheel-checkout/CouponsLuckyWheelCheckout.html" class="min-h-[44px] px-3.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-md inline-flex items-center gap-1 shrink-0">
+        <a href="../11_coupons_lucky_wheel_checkout/code.html" class="min-h-[44px] px-3.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-md inline-flex items-center gap-1 shrink-0">
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
           <span>رجوع</span>
         </a>
         <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">13 / 13 • لوحة تحكم المالك</span>
-        <a href="../03-home-friday-offers/HomeFridayOffers.html" class="min-h-[44px] px-3.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md inline-flex items-center gap-1 shrink-0"><span>العودة للرئيسية</span><span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span></a>
+        <a href="../03_home_friday_offers/code.html" class="min-h-[44px] px-3.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md inline-flex items-center gap-1 shrink-0"><span>العودة للرئيسية</span><span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span></a>
       </nav>
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -3171,7 +3171,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
             <span>دخول مؤقت بصلاحية المالك</span>
           </button>
-          <a href="../03-home-friday-offers/HomeFridayOffers.html" class="min-h-[44px] px-6 rounded-full bg-light-surface-container dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-md inline-flex items-center justify-center gap-2">
+          <a href="../03_home_friday_offers/code.html" class="min-h-[44px] px-6 rounded-full bg-light-surface-container dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-md inline-flex items-center justify-center gap-2">
             <span>العودة للرئيسية الآن</span>
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
           </a>
@@ -3453,7 +3453,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           }
           if (customerRedirectTimer) clearTimeout(customerRedirectTimer);
           customerRedirectTimer = setTimeout(function () {
-            if (isCustomerRole()) window.location.href = '../03-home-friday-offers/HomeFridayOffers.html';
+            if (isCustomerRole()) window.location.href = '../03_home_friday_offers/code.html';
           }, 800);
           return;
         } else {
@@ -5224,9 +5224,40 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
       async function syncMobileEmployeeToSupabase(empObj) {
         try {
+          var cl = window.getSouqSupabase ? window.getSouqSupabase() : window.supabaseClient;
+          var resolvedId = empObj.id;
+          if (cl) {
+            var isLocalId = !resolvedId || String(resolvedId).indexOf('st') === 0;
+            var empPayload = {
+              name: empObj.name,
+              role: empObj.role || 'موظف',
+              email: empObj.email || null,
+              phone: empObj.phone || null,
+              is_active: empObj.active !== false
+            };
+            if (isLocalId) {
+              var insRes = await cl.from('employees').insert([empPayload]).select('id');
+              if (insRes.error) {
+                showStaffStatus('تم الحفظ محلياً، لكن تعذر حفظ الموظف في Supabase: ' + (insRes.error.message || 'تأكد من تسجيل دخول المالك'));
+                return;
+              }
+              if (Array.isArray(insRes.data) && insRes.data[0] && insRes.data[0].id) {
+                resolvedId = String(insRes.data[0].id);
+                empObj.id = resolvedId;
+                saveStaff();
+                renderAdminStaff();
+              }
+            } else {
+              var updRes = await cl.from('employees').update(empPayload).eq('id', resolvedId);
+              if (updRes.error) {
+                showStaffStatus('تم الحفظ محلياً، لكن تعذر تحديث الموظف في Supabase: ' + (updRes.error.message || 'تأكد من تسجيل دخول المالك'));
+                return;
+              }
+            }
+          }
           var accounts = {};
           try { accounts = JSON.parse(localStorage.getItem('souq_elasr_emp_accounts_v1') || '{}') || {}; } catch (e) {}
-          accounts[String(empObj.id)] = {
+          accounts[String(resolvedId)] = {
             enabled: Boolean(empObj.accountEnabled),
             secretCode: empObj.secretCode || '',
             email: empObj.email || ''
@@ -5234,16 +5265,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           localStorage.setItem('souq_elasr_emp_accounts_v1', JSON.stringify(accounts));
           var permsMap = {};
           try { permsMap = JSON.parse(localStorage.getItem('souq_elasr_emp_perms_v1') || '{}') || {}; } catch (e) {}
-          permsMap[String(empObj.id)] = empObj.permissions || {};
+          permsMap[String(resolvedId)] = empObj.permissions || {};
           localStorage.setItem('souq_elasr_emp_perms_v1', JSON.stringify(permsMap));
-          var cl = window.getSouqSupabase ? window.getSouqSupabase() : window.supabaseClient;
           if (cl) {
-            await cl.from('store_settings').upsert([
+            var setRes = await cl.from('store_settings').upsert([
               { key: 'employee_accounts', value: accounts },
               { key: 'employee_permissions', value: permsMap }
             ], { onConflict: 'key' });
+            if (setRes.error) {
+              showStaffStatus('تم حفظ الموظف لكن تعذر حفظ الصلاحيات في Supabase: ' + (setRes.error.message || 'تأكد من تسجيل دخول المالك'));
+            }
           }
-        } catch (e) {}
+        } catch (e) {
+          showStaffStatus('تم الحفظ محلياً، تعذر الاتصال بـ Supabase.');
+        }
       }
       function renderAdminStaff() {
         syncRoleSelector();
