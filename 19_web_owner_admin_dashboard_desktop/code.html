@@ -73,7 +73,22 @@
     html.souq-staff-session [data-staff-hide="storefront"],
     html.souq-staff-session #owner-header-store-btn,
     html.souq-staff-session #sidebar-home-link,
-    html.souq-staff-session #owner-subnav-dashboard-link {
+    html.souq-staff-session #owner-subnav-dashboard-link,
+    html.souq-staff-session #admin-tab-content form:not(#admin-chat-reply-form),
+    html.souq-staff-session #admin-tab-content button[onclick*="delete"],
+    html.souq-staff-session #admin-tab-content button[onclick*="startEdit"],
+    html.souq-staff-session #admin-tab-content [data-wp-edit],
+    html.souq-staff-session #admin-tab-content [data-wp-del],
+    html.souq-staff-session #admin-tab-content [data-emp-edit],
+    html.souq-staff-session #admin-tab-content [data-emp-del],
+    html.souq-staff-session #admin-tab-content [data-mb-edit],
+    html.souq-staff-session #admin-tab-content [data-mb-del],
+    html.souq-staff-session #admin-tab-content #toggle-prod-form-btn,
+    html.souq-staff-session #admin-tab-content #product-form-wrap,
+    html.souq-staff-session #admin-tab-content #add-ship-btn,
+    html.souq-staff-session #admin-tab-content #save-maint-branch-btn,
+    html.souq-staff-session #admin-tab-content #save-maint-part-btn,
+    html.souq-staff-session #admin-tab-content #save-store-info-btn {
       display: none !important;
     }
     html.souq-staff-session .souq-gold-banner-link {
@@ -1859,12 +1874,14 @@
         container.innerHTML = `
           <section class="rounded-3xl border border-light-outline dark:border-dark-outline bg-light-surface-container dark:bg-dark-surface-container p-6 space-y-4">
             <h2 class="font-headline font-extrabold text-lg">الفروع (${visibleBranches.length})</h2>
+            ${isOwnerAccount() ? `
             <form id="add-branch-form" class="space-y-3">
               <input id="br-name" type="text" required placeholder="اسم الفرع" class="w-full h-11 px-4 rounded-xl bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-sm">
               <input id="br-addr" type="text" required placeholder="العنوان" class="w-full h-11 px-4 rounded-xl bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-sm">
               <input id="br-phone" type="text" required placeholder="رقم الهاتف" class="w-full h-11 px-4 rounded-xl bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-sm">
               <button type="submit" class="w-full h-11 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-headline font-extrabold text-xs">حفظ الفرع</button>
             </form>
+            ` : ''}
             <div class="space-y-2 pt-2">
               ${visibleBranches.map(b => `
                 <div class="p-4 rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline flex items-center justify-between gap-3">
@@ -1873,14 +1890,15 @@
                     <div class="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">${b.address || '—'}</div>
                     <div class="text-xs font-headline font-bold text-light-primary dark:text-dark-primary tabular-nums">${b.phone || '—'}</div>
                   </div>
-                  <button onclick="deleteBranch('${b.id}')" type="button" class="h-8 px-4 rounded-full border border-dark-discount/40 text-dark-discount text-xs font-headline font-bold">حذف</button>
+                  ${isOwnerAccount() ? `<button onclick="deleteBranch('${b.id}')" type="button" class="h-8 px-4 rounded-full border border-dark-discount/40 text-dark-discount text-xs font-headline font-bold">حذف</button>` : ''}
                 </div>
               `).join('') || '<div class="py-6 text-center text-xs">لا توجد فروع</div>'}
             </div>
           </section>
         `;
-        document.getElementById('add-branch-form').addEventListener('submit', async (e) => {
+        document.getElementById('add-branch-form')?.addEventListener('submit', async (e) => {
           e.preventDefault();
+          if (!isOwnerAccount()) return;
           const name = document.getElementById('br-name').value.trim();
           const address = document.getElementById('br-addr').value.trim();
           const phone = document.getElementById('br-phone').value.trim();
